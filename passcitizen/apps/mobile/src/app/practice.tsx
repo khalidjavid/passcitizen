@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
-  AI_CONSENT_VERSION, AI_DISCLOSURE, emptyProgress, getPack, isCorrect, isMulti, mayUseLiveAi,
+  AI_CONSENT_VERSION, AI_DISCLOSURE, emptyProgress, getLanguage, getPack, isCorrect, isMulti, mayUseLiveAi,
   needsConsentPrompt, optionOrder, rng, shuffle, updateQuestion, type AiConsent, type Progress,
 } from "@passcitizen/core";
 import { store } from "@/lib/store";
+import { askTutor as callTutor, reportAnswer, type TutorAnswer } from "@/lib/tutor";
 import { colors, space } from "@/lib/theme";
 
 const PACK_ID = "uk-life";
@@ -19,10 +20,15 @@ export default function Practice() {
   const [consent, setConsent] = useState<AiConsent | null>(null);
   const [askConsent, setAskConsent] = useState(false);
   const [tutorNote, setTutorNote] = useState<string | null>(null);
+  const [lang, setLang] = useState("en");
+  const [answer, setAnswer] = useState<TutorAnswer | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [reported, setReported] = useState(false);
 
   useEffect(() => {
     store.loadProgress(PACK_ID).then(setProgress);
     store.loadConsent().then(setConsent);
+    store.loadLanguage().then(setLang);
   }, []);
 
   const q = queue[i % queue.length];
@@ -52,13 +58,35 @@ export default function Practice() {
     setChosen([]);
     setChecked(false);
     setTutorNote(null);
+    setAnswer(null);
+    setReported(false);
+  }
+
+  // The live tutor call goes to our own server (apps/web /api/tutor), never straight to the AI provider.
+  async function fetchTutor() {
+    setLoading(true);
+    setTutorNote(null);
+    try {
+      const a = await callTutor({ packId: PACK_ID, questionId: q.id, chosen, language: lang });
+      setAnswer(a);
+      if (a.notice) setTutorNote(a.notice);
+    } catch {
+      setTutorNote("Couldn't reach the tutor. Check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   function askTutor() {
     if (needsConsentPrompt(consent)) return setAskConsent(true);
     if (!mayUseLiveAi(consent)) return setTutorNote(AI_DISCLOSURE.declinedNote);
-    // The live tutor call goes to our own server (apps/web /api/tutor), never straight to the AI provider.
-    setTutorNote("Live tutor answers connect in the next build step.");
+    fetchTutor();
+  }
+
+  function report() {
+    if (!answer) return;
+    setReported(true);
+    reportAnswer({ packId: PACK_ID, questionId: q.id, language: answer.language, reason: "wrong", explanation: answer.explanation }).catch(() => setReported(false));
   }
 
   function decide(allowed: boolean) {
@@ -66,7 +94,8 @@ export default function Practice() {
     setConsent(c);
     store.saveConsent(c);
     setAskConsent(false);
-    setTutorNote(allowed ? "Live tutor answers connect in the next build step." : AI_DISCLOSURE.declinedNote);
+    if (allowed) fetchTutor();
+    else setTutorNote(AI_DISCLOSURE.declinedNote);
   }
 
   return (
@@ -109,9 +138,22 @@ export default function Practice() {
         <View style={styles.feedback}>
           <Text style={[styles.verdict, { color: right ? colors.good : colors.bad }]}>{right ? "Correct" : "Not quite"}</Text>
           <Text style={styles.explain}>{q.explain}</Text>
-          <Pressable onPress={askTutor} accessibilityRole="button">
-            <Text style={styles.link}>Explain in my language</Text>
-          </Pressable>
+          {!answer && (
+            <Pressable onPress={askTutor} disabled={loading} accessibilityRole="button">
+              <Text style={styles.link}>{loading ? "Asking the tutor…" : lang === "en" ? "Explain more" : `Explain in ${getLanguage(lang).name}`}</Text>
+            </Pressable>
+          )}
+          {answer?.source === "ai" && (
+            <View style={styles.tutor}>
+              <Text style={[styles.explain, getLanguage(answer.language).rtl && styles.rtl]}>{answer.explanation}</Text>
+              <View style={styles.tutorFoot}>
+                <Text style={styles.small}>{AI_DISCLOSURE.label}</Text>
+                <Pressable onPress={report} disabled={reported} accessibilityRole="button" accessibilityLabel="Report this AI answer">
+                  <Text style={styles.report}>{reported ? "Reported. Thank you." : "Report"}</Text>
+                </Pressable>
+              </View>
+            </View>
+          )}
           {tutorNote && <Text style={styles.small}>{tutorNote}</Text>}
           <Pressable style={styles.btn} onPress={nextQuestion} accessibilityRole="button">
             <Text style={styles.btnText}>Next question</Text>
@@ -156,7 +198,11 @@ const styles = StyleSheet.create({
   verdict: { fontSize: 18, fontWeight: "800" },
   explain: { fontSize: 16, color: colors.fg, lineHeight: 23 },
   link: { color: colors.accent, fontWeight: "700", fontSize: 16, textDecorationLine: "underline" },
-  small: { color: colors.muted, fontSize: 14 },
+  small: { color: colors.muted, fontSize: 14, flexShrink: 1 },
+  tutor: { backgroundColor: colors.surface, borderRadius: 12, padding: space.md, gap: space.sm },
+  tutorFoot: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: space.md },
+  report: { color: colors.bad, fontWeight: "700", fontSize: 14 },
+  rtl: { writingDirection: "rtl", textAlign: "right" },
   backdrop: { flex: 1, backgroundColor: "rgba(16,21,31,0.55)", justifyContent: "center", padding: space.xl },
   sheet: { backgroundColor: colors.bg, borderRadius: 18, padding: space.xl, gap: space.md, maxWidth: 480, width: "100%", alignSelf: "center" },
   sheetTitle: { fontSize: 20, fontWeight: "800", color: colors.fg },

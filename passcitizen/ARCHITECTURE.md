@@ -53,12 +53,12 @@ Done in this codebase:
 - [x] **Real app functionality**, not a website in a wrapper (Apple 4.2): offline question packs,
       practice, spaced review, readiness score.
 - [x] **Export-compliance flag** set in `app.json` (`ITSAppUsesNonExemptEncryption: false`).
+- [x] **Every AI answer is labelled** "AI-generated. May contain mistakes." with a **Report** button
+      (`/api/report`; Google Play's AI-content policy expects in-app reporting).
 
 Still to do before submitting:
 - [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain.
 - [ ] App icon and splash screen artwork.
-- [ ] Label every AI answer "AI-generated. May contain mistakes." with a **Report** button
-      (text is ready in `AI_DISCLOSURE.label`; Google Play's AI-content policy expects in-app reporting).
 - [ ] In-app purchases through **RevenueCat** (Apple and Google require their own billing for digital
       content; Stripe only on the website). Then a **Restore purchases** button.
 - [ ] Accounts (Supabase Auth). Once accounts exist, account deletion must also delete server data.
@@ -79,6 +79,12 @@ Current:
   no MIME sniffing, strict referrer, camera/mic/location blocked.
 - `/api/tutor` caps body size, accepts only known fields, type-checks each one, and looks up question
   text on the server by id (the client can't inject its own text into the AI prompt).
+- `/api/tutor` answers English questions from the built-in explanation (no AI cost), limits each client
+  to 6 requests a minute and 60 a day, and stops AI calls after `TUTOR_DAILY_CAP` per day. If the AI
+  declines, errors or has no key, the app still gets the built-in explanation. These limits are in
+  memory (per server instance) until Upstash replaces them.
+- The tutor uses Claude (`claude-opus-5-5`, low effort) with Anthropic's server-side fallback turned on,
+  so a declined answer is retried on a fallback model before we show the built-in explanation.
 - Every question pack is checked automatically (`validatePack`) so broken content can't ship.
 
 Planned with the backend step:

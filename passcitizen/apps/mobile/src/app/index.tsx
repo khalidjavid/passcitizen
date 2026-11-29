@@ -44,6 +44,9 @@ export default function Home() {
       <Pressable style={styles.btn} onPress={() => router.push("/practice")} accessibilityRole="button">
         <Text style={styles.btnText}>Start practice</Text>
       </Pressable>
+      <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.push("/mock")} accessibilityRole="button">
+        <Text style={[styles.btnText, styles.ghostText]}>Take a mock test</Text>
+      </Pressable>
       <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.push("/settings")} accessibilityRole="button">
         <Text style={[styles.btnText, styles.ghostText]}>Language and settings</Text>
       </Pressable>

@@ -15,6 +15,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ title: "PassCitizen" }} />
         <Stack.Screen name="practice" options={{ title: "Practice" }} />
+        <Stack.Screen name="mock" options={{ title: "Mock test" }} />
         <Stack.Screen name="settings" options={{ title: "Settings" }} />
       </Stack>
     </>

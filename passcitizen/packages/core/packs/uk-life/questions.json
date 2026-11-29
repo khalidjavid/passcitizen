@@ -1,38 +1,1757 @@
 [
-  {"id":"uk-001","topic":"values","q":"Which of these is a fundamental principle of British life?","options":["Democracy","A single religion for everyone","Rule by the armed forces","Loyalty to one political party"],"answer":[0],"explain":"Democracy is one of the fundamental principles of British life."},
-  {"id":"uk-002","topic":"values","q":"Which TWO are fundamental principles of British life? Select TWO.","options":["The rule of law","Individual liberty","Extremism","Intolerance of other faiths"],"answer":[0,1],"explain":"The rule of law and individual liberty are fundamental principles of British life."},
-  {"id":"uk-003","topic":"values","q":"Tolerance of those with different faiths and beliefs is a fundamental principle of British life.","options":["True","False"],"answer":[0],"explain":"Tolerance of different faiths and beliefs is a fundamental principle."},
-  {"id":"uk-004","topic":"values","q":"Which of these is a responsibility of everyone living in the UK?","options":["Respect and obey the law","Join a political party","Attend a place of worship","Vote for the governing party"],"answer":[0],"explain":"Everyone in the UK should respect and obey the law."},
-  {"id":"uk-005","topic":"values","q":"Which TWO are responsibilities of people living in the UK? Select TWO.","options":["Treat others with fairness","Look after the area you live in and the environment","Always agree with the government","Only shop at British businesses"],"answer":[0,1],"explain":"Treating others fairly and looking after your area and the environment are responsibilities."},
-  {"id":"uk-006","topic":"values","q":"Men and women have equal rights in the UK.","options":["True","False"],"answer":[0],"explain":"Men and women have equal rights in the UK."},
-  {"id":"uk-007","topic":"what-is-uk","q":"Which countries make up the United Kingdom?","options":["England, Scotland, Wales and Northern Ireland","England, Scotland and Wales","England, Scotland, Wales and the Republic of Ireland","England and Wales only"],"answer":[0],"explain":"The UK is England, Scotland, Wales and Northern Ireland."},
-  {"id":"uk-008","topic":"what-is-uk","q":"Which countries make up Great Britain?","options":["England, Scotland and Wales","England, Scotland, Wales and Northern Ireland","England only","England and Northern Ireland"],"answer":[0],"explain":"Great Britain is England, Scotland and Wales."},
-  {"id":"uk-009","topic":"what-is-uk","q":"The Channel Islands and the Isle of Man are part of the UK.","options":["True","False"],"answer":[1],"explain":"They are Crown dependencies, not part of the UK."},
-  {"id":"uk-010","topic":"what-is-uk","q":"What is the capital city of Wales?","options":["Cardiff","Swansea","Newport","Bangor"],"answer":[0],"explain":"Cardiff is the capital of Wales."},
-  {"id":"uk-011","topic":"what-is-uk","q":"Which of these is NOT part of the Union Flag?","options":["The Welsh dragon","The cross of St George","The cross of St Andrew","The cross of St Patrick"],"answer":[0],"explain":"The Welsh dragon is not on the Union Flag because Wales was already united with England."},
-  {"id":"uk-012","topic":"what-is-uk","q":"What is the capital city of Northern Ireland?","options":["Belfast","Armagh","Newry","Derry/Londonderry"],"answer":[0],"explain":"Belfast is the capital of Northern Ireland."},
-  {"id":"uk-013","topic":"history","q":"Which Roman emperor led the successful invasion of Britain in AD 43?","options":["Claudius","Julius Caesar","Hadrian","Nero"],"answer":[0],"explain":"Emperor Claudius led the Roman invasion of AD 43."},
-  {"id":"uk-014","topic":"history","q":"In which year did William, Duke of Normandy, defeat King Harold at the Battle of Hastings?","options":["1066","1314","1215","1485"],"answer":[0],"explain":"The Norman Conquest began with the Battle of Hastings in 1066."},
-  {"id":"uk-015","topic":"history","q":"Which king agreed to the Magna Carta in 1215?","options":["King John","Henry VIII","Richard III","William the Conqueror"],"answer":[0],"explain":"King John agreed to the Magna Carta in 1215."},
-  {"id":"uk-016","topic":"history","q":"Who won the Battle of Bannockburn in 1314?","options":["The Scots, led by Robert the Bruce","The English, led by Edward II","The Normans","The Vikings"],"answer":[0],"explain":"Robert the Bruce's Scottish army defeated the English at Bannockburn in 1314."},
-  {"id":"uk-017","topic":"history","q":"Which TWO families fought the Wars of the Roses? Select TWO.","options":["The House of Lancaster","The House of York","The House of Tudor","The House of Windsor"],"answer":[0,1],"explain":"The Wars of the Roses were fought between the Houses of Lancaster and York."},
-  {"id":"uk-018","topic":"history","q":"In 1588 the English defeated which invasion fleet?","options":["The Spanish Armada","The French navy","The Dutch fleet","The Viking fleet"],"answer":[0],"explain":"The Spanish Armada was defeated in 1588, during the reign of Elizabeth I."},
-  {"id":"uk-019","topic":"history","q":"Who rebuilt St Paul's Cathedral after the Great Fire of London in 1666?","options":["Sir Christopher Wren","Isambard Kingdom Brunel","Inigo Jones","Capability Brown"],"answer":[0],"explain":"Sir Christopher Wren designed the new St Paul's Cathedral."},
-  {"id":"uk-020","topic":"history","q":"Who is usually regarded as the first Prime Minister?","options":["Sir Robert Walpole","Winston Churchill","William Pitt","Oliver Cromwell"],"answer":[0],"explain":"Sir Robert Walpole was Prime Minister from 1721 to 1742."},
-  {"id":"uk-021","topic":"history","q":"Who discovered penicillin in 1928?","options":["Alexander Fleming","Florence Nightingale","Tim Berners-Lee","Frank Whittle"],"answer":[0],"explain":"Alexander Fleming discovered penicillin in 1928."},
-  {"id":"uk-022","topic":"history","q":"In which year was the National Health Service (NHS) established?","options":["1948","1918","1966","1973"],"answer":[0],"explain":"The NHS began in 1948."},
-  {"id":"uk-023","topic":"society","q":"When is St David's Day, the patron saint's day of Wales?","options":["1 March","17 March","23 April","30 November"],"answer":[0],"explain":"St David's Day is on 1 March."},
-  {"id":"uk-024","topic":"society","q":"Which TWO parts of the UK have their patron saint's day as an official holiday? Select TWO.","options":["Scotland","Northern Ireland","England","Wales"],"answer":[0,1],"explain":"Only Scotland and Northern Ireland have their patron saint's day as an official holiday."},
-  {"id":"uk-025","topic":"society","q":"What is commemorated on 5 November, Bonfire Night?","options":["The failure of the Gunpowder Plot in 1605","The end of the First World War","The Battle of Hastings","The birth of Shakespeare"],"answer":[0],"explain":"Bonfire Night marks the failure of the 1605 Gunpowder Plot."},
-  {"id":"uk-026","topic":"society","q":"Which is the oldest tennis tournament in the world?","options":["Wimbledon","The US Open","The French Open","The Australian Open"],"answer":[0],"explain":"Wimbledon is the oldest tennis tournament in the world."},
-  {"id":"uk-027","topic":"society","q":"Big Ben is the nickname for what?","options":["The great bell of the clock at the Houses of Parliament","The tallest tower in London","A famous ship","The Prime Minister's house"],"answer":[0],"explain":"Big Ben is the great bell of the clock at the Houses of Parliament."},
-  {"id":"uk-028","topic":"society","q":"In which TWO of these years did London host the Olympic Games? Select TWO.","options":["1948","2012","1966","1936"],"answer":[0,1],"explain":"London hosted the Olympics in 1908, 1948 and 2012."},
-  {"id":"uk-029","topic":"government","q":"Which TWO Houses make up the UK Parliament? Select TWO.","options":["The House of Commons","The House of Lords","The Senate","The National Assembly"],"answer":[0,1],"explain":"Parliament has the House of Commons and the House of Lords."},
-  {"id":"uk-030","topic":"government","q":"Members of the House of Lords are elected by the public.","options":["True","False"],"answer":[1],"explain":"Members of the House of Lords are not elected."},
-  {"id":"uk-031","topic":"government","q":"Who chairs debates in the House of Commons?","options":["The Speaker","The Prime Minister","The monarch","The Leader of the Opposition"],"answer":[0],"explain":"The Speaker chairs debates and is politically neutral."},
-  {"id":"uk-032","topic":"government","q":"How often must a general election be held?","options":["At least every five years","Every year","Every ten years","Every seven years"],"answer":[0],"explain":"General elections are held at least every five years."},
-  {"id":"uk-033","topic":"government","q":"How many people sit on a jury in England, Wales and Northern Ireland?","options":["12","15","10","9"],"answer":[0],"explain":"A jury has 12 people in England, Wales and Northern Ireland (15 in Scotland)."},
-  {"id":"uk-034","topic":"government","q":"Which TWO numbers can you call in an emergency? Select TWO.","options":["999","112","101","111"],"answer":[0,1],"explain":"999 and 112 are emergency numbers; 101 and 111 are non-emergency."},
-  {"id":"uk-035","topic":"government","q":"What is Hansard?","options":["The official record of what is said in Parliament","A national newspaper","The Prime Minister's office","A type of court"],"answer":[0],"explain":"Hansard is the official written record of proceedings in Parliament."},
-  {"id":"uk-036","topic":"government","q":"Where does the Prime Minister officially live?","options":["10 Downing Street","Buckingham Palace","Chequers only","Westminster Abbey"],"answer":[0],"explain":"The Prime Minister's official home is 10 Downing Street."}
+  {
+    "id": "uk-001",
+    "topic": "values",
+    "q": "Which of these is a fundamental principle of British life?",
+    "options": [
+      "Democracy",
+      "A single religion for everyone",
+      "Rule by the armed forces",
+      "Loyalty to one political party"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Democracy is one of the fundamental principles of British life."
+  },
+  {
+    "id": "uk-002",
+    "topic": "values",
+    "q": "Which TWO are fundamental principles of British life? Select TWO.",
+    "options": [
+      "The rule of law",
+      "Individual liberty",
+      "Extremism",
+      "Intolerance of other faiths"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The rule of law and individual liberty are fundamental principles of British life."
+  },
+  {
+    "id": "uk-003",
+    "topic": "values",
+    "q": "Tolerance of those with different faiths and beliefs is a fundamental principle of British life.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Tolerance of different faiths and beliefs is a fundamental principle."
+  },
+  {
+    "id": "uk-004",
+    "topic": "values",
+    "q": "Which of these is a responsibility of everyone living in the UK?",
+    "options": [
+      "Respect and obey the law",
+      "Join a political party",
+      "Attend a place of worship",
+      "Vote for the governing party"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Everyone in the UK should respect and obey the law."
+  },
+  {
+    "id": "uk-005",
+    "topic": "values",
+    "q": "Which TWO are responsibilities of people living in the UK? Select TWO.",
+    "options": [
+      "Treat others with fairness",
+      "Look after the area you live in and the environment",
+      "Always agree with the government",
+      "Only shop at British businesses"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Treating others fairly and looking after your area and the environment are responsibilities."
+  },
+  {
+    "id": "uk-006",
+    "topic": "values",
+    "q": "Men and women have equal rights in the UK.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Men and women have equal rights in the UK."
+  },
+  {
+    "id": "uk-007",
+    "topic": "what-is-uk",
+    "q": "Which countries make up the United Kingdom?",
+    "options": [
+      "England, Scotland, Wales and Northern Ireland",
+      "England, Scotland and Wales",
+      "England, Scotland, Wales and the Republic of Ireland",
+      "England and Wales only"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The UK is England, Scotland, Wales and Northern Ireland."
+  },
+  {
+    "id": "uk-008",
+    "topic": "what-is-uk",
+    "q": "Which countries make up Great Britain?",
+    "options": [
+      "England, Scotland and Wales",
+      "England, Scotland, Wales and Northern Ireland",
+      "England only",
+      "England and Northern Ireland"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Great Britain is England, Scotland and Wales."
+  },
+  {
+    "id": "uk-009",
+    "topic": "what-is-uk",
+    "q": "The Channel Islands and the Isle of Man are part of the UK.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "They are Crown dependencies, not part of the UK."
+  },
+  {
+    "id": "uk-010",
+    "topic": "what-is-uk",
+    "q": "What is the capital city of Wales?",
+    "options": [
+      "Cardiff",
+      "Swansea",
+      "Newport",
+      "Bangor"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Cardiff is the capital of Wales."
+  },
+  {
+    "id": "uk-011",
+    "topic": "what-is-uk",
+    "q": "Which of these is NOT part of the Union Flag?",
+    "options": [
+      "The Welsh dragon",
+      "The cross of St George",
+      "The cross of St Andrew",
+      "The cross of St Patrick"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Welsh dragon is not on the Union Flag because Wales was already united with England."
+  },
+  {
+    "id": "uk-012",
+    "topic": "what-is-uk",
+    "q": "What is the capital city of Northern Ireland?",
+    "options": [
+      "Belfast",
+      "Armagh",
+      "Newry",
+      "Derry/Londonderry"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Belfast is the capital of Northern Ireland."
+  },
+  {
+    "id": "uk-013",
+    "topic": "history",
+    "q": "Which Roman emperor led the successful invasion of Britain in AD 43?",
+    "options": [
+      "Claudius",
+      "Julius Caesar",
+      "Hadrian",
+      "Nero"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Emperor Claudius led the Roman invasion of AD 43."
+  },
+  {
+    "id": "uk-014",
+    "topic": "history",
+    "q": "In which year did William, Duke of Normandy, defeat King Harold at the Battle of Hastings?",
+    "options": [
+      "1066",
+      "1314",
+      "1215",
+      "1485"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Norman Conquest began with the Battle of Hastings in 1066."
+  },
+  {
+    "id": "uk-015",
+    "topic": "history",
+    "q": "Which king agreed to the Magna Carta in 1215?",
+    "options": [
+      "King John",
+      "Henry VIII",
+      "Richard III",
+      "William the Conqueror"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "King John agreed to the Magna Carta in 1215."
+  },
+  {
+    "id": "uk-016",
+    "topic": "history",
+    "q": "Who won the Battle of Bannockburn in 1314?",
+    "options": [
+      "The Scots, led by Robert the Bruce",
+      "The English, led by Edward II",
+      "The Normans",
+      "The Vikings"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Robert the Bruce's Scottish army defeated the English at Bannockburn in 1314."
+  },
+  {
+    "id": "uk-017",
+    "topic": "history",
+    "q": "Which TWO families fought the Wars of the Roses? Select TWO.",
+    "options": [
+      "The House of Lancaster",
+      "The House of York",
+      "The House of Tudor",
+      "The House of Windsor"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The Wars of the Roses were fought between the Houses of Lancaster and York."
+  },
+  {
+    "id": "uk-018",
+    "topic": "history",
+    "q": "In 1588 the English defeated which invasion fleet?",
+    "options": [
+      "The Spanish Armada",
+      "The French navy",
+      "The Dutch fleet",
+      "The Viking fleet"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Spanish Armada was defeated in 1588, during the reign of Elizabeth I."
+  },
+  {
+    "id": "uk-019",
+    "topic": "history",
+    "q": "Who rebuilt St Paul's Cathedral after the Great Fire of London in 1666?",
+    "options": [
+      "Sir Christopher Wren",
+      "Isambard Kingdom Brunel",
+      "Inigo Jones",
+      "Capability Brown"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Sir Christopher Wren designed the new St Paul's Cathedral."
+  },
+  {
+    "id": "uk-020",
+    "topic": "history",
+    "q": "Who is usually regarded as the first Prime Minister?",
+    "options": [
+      "Sir Robert Walpole",
+      "Winston Churchill",
+      "William Pitt",
+      "Oliver Cromwell"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Sir Robert Walpole was Prime Minister from 1721 to 1742."
+  },
+  {
+    "id": "uk-021",
+    "topic": "history",
+    "q": "Who discovered penicillin in 1928?",
+    "options": [
+      "Alexander Fleming",
+      "Florence Nightingale",
+      "Tim Berners-Lee",
+      "Frank Whittle"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Alexander Fleming discovered penicillin in 1928."
+  },
+  {
+    "id": "uk-022",
+    "topic": "history",
+    "q": "In which year was the National Health Service (NHS) established?",
+    "options": [
+      "1948",
+      "1918",
+      "1966",
+      "1973"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The NHS began in 1948."
+  },
+  {
+    "id": "uk-023",
+    "topic": "society",
+    "q": "When is St David's Day, the patron saint's day of Wales?",
+    "options": [
+      "1 March",
+      "17 March",
+      "23 April",
+      "30 November"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "St David's Day is on 1 March."
+  },
+  {
+    "id": "uk-024",
+    "topic": "society",
+    "q": "Which TWO parts of the UK have their patron saint's day as an official holiday? Select TWO.",
+    "options": [
+      "Scotland",
+      "Northern Ireland",
+      "England",
+      "Wales"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Only Scotland and Northern Ireland have their patron saint's day as an official holiday."
+  },
+  {
+    "id": "uk-025",
+    "topic": "society",
+    "q": "What is commemorated on 5 November, Bonfire Night?",
+    "options": [
+      "The failure of the Gunpowder Plot in 1605",
+      "The end of the First World War",
+      "The Battle of Hastings",
+      "The birth of Shakespeare"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Bonfire Night marks the failure of the 1605 Gunpowder Plot."
+  },
+  {
+    "id": "uk-026",
+    "topic": "society",
+    "q": "Which is the oldest tennis tournament in the world?",
+    "options": [
+      "Wimbledon",
+      "The US Open",
+      "The French Open",
+      "The Australian Open"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Wimbledon is the oldest tennis tournament in the world."
+  },
+  {
+    "id": "uk-027",
+    "topic": "society",
+    "q": "Big Ben is the nickname for what?",
+    "options": [
+      "The great bell of the clock at the Houses of Parliament",
+      "The tallest tower in London",
+      "A famous ship",
+      "The Prime Minister's house"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Big Ben is the great bell of the clock at the Houses of Parliament."
+  },
+  {
+    "id": "uk-028",
+    "topic": "society",
+    "q": "In which TWO of these years did London host the Olympic Games? Select TWO.",
+    "options": [
+      "1948",
+      "2012",
+      "1966",
+      "1936"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "London hosted the Olympics in 1908, 1948 and 2012."
+  },
+  {
+    "id": "uk-029",
+    "topic": "government",
+    "q": "Which TWO Houses make up the UK Parliament? Select TWO.",
+    "options": [
+      "The House of Commons",
+      "The House of Lords",
+      "The Senate",
+      "The National Assembly"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Parliament has the House of Commons and the House of Lords."
+  },
+  {
+    "id": "uk-030",
+    "topic": "government",
+    "q": "Members of the House of Lords are elected by the public.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Members of the House of Lords are not elected."
+  },
+  {
+    "id": "uk-031",
+    "topic": "government",
+    "q": "Who chairs debates in the House of Commons?",
+    "options": [
+      "The Speaker",
+      "The Prime Minister",
+      "The monarch",
+      "The Leader of the Opposition"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Speaker chairs debates and is politically neutral."
+  },
+  {
+    "id": "uk-032",
+    "topic": "government",
+    "q": "How often must a general election be held?",
+    "options": [
+      "At least every five years",
+      "Every year",
+      "Every ten years",
+      "Every seven years"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "General elections are held at least every five years."
+  },
+  {
+    "id": "uk-033",
+    "topic": "government",
+    "q": "How many people sit on a jury in England, Wales and Northern Ireland?",
+    "options": [
+      "12",
+      "15",
+      "10",
+      "9"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "A jury has 12 people in England, Wales and Northern Ireland (15 in Scotland)."
+  },
+  {
+    "id": "uk-034",
+    "topic": "government",
+    "q": "Which TWO numbers can you call in an emergency? Select TWO.",
+    "options": [
+      "999",
+      "112",
+      "101",
+      "111"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "999 and 112 are emergency numbers; 101 and 111 are non-emergency."
+  },
+  {
+    "id": "uk-035",
+    "topic": "government",
+    "q": "What is Hansard?",
+    "options": [
+      "The official record of what is said in Parliament",
+      "A national newspaper",
+      "The Prime Minister's office",
+      "A type of court"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Hansard is the official written record of proceedings in Parliament."
+  },
+  {
+    "id": "uk-036",
+    "topic": "government",
+    "q": "Where does the Prime Minister officially live?",
+    "options": [
+      "10 Downing Street",
+      "Buckingham Palace",
+      "Chequers only",
+      "Westminster Abbey"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Prime Minister's official home is 10 Downing Street."
+  },
+  {
+    "id": "uk-037",
+    "topic": "values",
+    "q": "Which of these is a right offered to everyone in the UK?",
+    "options": [
+      "Freedom of speech",
+      "The right to carry a weapon",
+      "Freedom from paying taxes",
+      "The right to ignore laws you disagree with"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Freedom of speech is one of the rights everyone in the UK has."
+  },
+  {
+    "id": "uk-038",
+    "topic": "values",
+    "q": "In the UK it is legal to treat someone unfairly at work because of their religion.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Discrimination because of religion, sex, race, disability or sexuality is against the law."
+  },
+  {
+    "id": "uk-039",
+    "topic": "values",
+    "q": "Which TWO are responsibilities you are expected to respect if you live in the UK? Select TWO.",
+    "options": [
+      "Look after the area you live in and the environment",
+      "Treat others with fairness",
+      "Vote for the party in government",
+      "Join a trade union"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Looking after your area and treating others fairly are among the responsibilities of people living in the UK."
+  },
+  {
+    "id": "uk-040",
+    "topic": "values",
+    "q": "A man who forces his wife to have sex can be charged with rape.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Marriage gives no one the right to force a partner to have sex. It is rape."
+  },
+  {
+    "id": "uk-041",
+    "topic": "values",
+    "q": "Female genital mutilation (FGM) is illegal in the UK.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "FGM is a crime in the UK, as is arranging for it to be done abroad."
+  },
+  {
+    "id": "uk-042",
+    "topic": "what-is-uk",
+    "q": "What is the capital city of Scotland?",
+    "options": [
+      "Edinburgh",
+      "Glasgow",
+      "Aberdeen",
+      "Dundee"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Edinburgh is the capital of Scotland."
+  },
+  {
+    "id": "uk-043",
+    "topic": "what-is-uk",
+    "q": "What is the capital city of the United Kingdom?",
+    "options": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Edinburgh"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "London is the capital of the UK and of England."
+  },
+  {
+    "id": "uk-044",
+    "topic": "what-is-uk",
+    "q": "Which cross on the Union Flag represents Scotland?",
+    "options": [
+      "The cross of St Andrew",
+      "The cross of St George",
+      "The cross of St Patrick",
+      "The cross of St David"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The white diagonal cross of St Andrew on a blue background represents Scotland."
+  },
+  {
+    "id": "uk-045",
+    "topic": "what-is-uk",
+    "q": "What does the cross of St George look like?",
+    "options": [
+      "A red cross on a white background",
+      "A white diagonal cross on a blue background",
+      "A red diagonal cross on a white background",
+      "A yellow cross on a black background"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The cross of St George, patron saint of England, is a red cross on a white background."
+  },
+  {
+    "id": "uk-046",
+    "topic": "what-is-uk",
+    "q": "The official name of the country is the United Kingdom of Great Britain and Northern Ireland.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "That is the full official name of the UK."
+  },
+  {
+    "id": "uk-047",
+    "topic": "what-is-uk",
+    "q": "Which TWO are Crown dependencies with their own governments? Select TWO.",
+    "options": [
+      "The Isle of Man",
+      "The Channel Islands",
+      "The Isle of Wight",
+      "Anglesey"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The Isle of Man and the Channel Islands are Crown dependencies, not part of the UK."
+  },
+  {
+    "id": "uk-048",
+    "topic": "what-is-uk",
+    "q": "Which animal appears on the national flag of Wales?",
+    "options": [
+      "A red dragon",
+      "A lion",
+      "A unicorn",
+      "An eagle"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Welsh flag shows a red dragon on a white and green background."
+  },
+  {
+    "id": "uk-049",
+    "topic": "history",
+    "q": "Which prehistoric monument still stands in Wiltshire, England?",
+    "options": [
+      "Stonehenge",
+      "Hadrian's Wall",
+      "Skara Brae",
+      "The Tower of London"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Stonehenge, in Wiltshire, was probably a special gathering place for seasonal ceremonies."
+  },
+  {
+    "id": "uk-050",
+    "topic": "history",
+    "q": "Where is Skara Brae, the best-preserved prehistoric village in northern Europe?",
+    "options": [
+      "Orkney",
+      "Cornwall",
+      "Anglesey",
+      "The Isle of Man"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Skara Brae is on Orkney, off the north coast of Scotland."
+  },
+  {
+    "id": "uk-051",
+    "topic": "history",
+    "q": "In which year did the Roman army leave Britain?",
+    "options": [
+      "AD 410",
+      "AD 43",
+      "AD 789",
+      "AD 1066"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Romans left Britain in AD 410 to defend other parts of their empire."
+  },
+  {
+    "id": "uk-052",
+    "topic": "history",
+    "q": "Hadrian's Wall was built to keep out which people?",
+    "options": [
+      "The Picts",
+      "The Vikings",
+      "The Normans",
+      "The Saxons"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Emperor Hadrian built the wall in the north of England to keep out the Picts."
+  },
+  {
+    "id": "uk-053",
+    "topic": "history",
+    "q": "Who was the queen of the Iceni who fought against the Romans?",
+    "options": [
+      "Boudicca",
+      "Elizabeth I",
+      "Anne",
+      "Matilda"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Boudicca, queen of the Iceni in what is now eastern England, fought the Romans. Her statue stands near Westminster Bridge."
+  },
+  {
+    "id": "uk-054",
+    "topic": "history",
+    "q": "Which TWO countries did the Vikings come from? Select TWO.",
+    "options": [
+      "Denmark",
+      "Norway",
+      "France",
+      "Spain"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The Vikings came from Denmark and Norway, first visiting Britain in AD 789."
+  },
+  {
+    "id": "uk-055",
+    "topic": "history",
+    "q": "What was the Domesday Book?",
+    "options": [
+      "A record of towns, villages, land and animals in England made after the Norman Conquest",
+      "A book of laws agreed by King John",
+      "The first English dictionary",
+      "A list of Members of Parliament"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "William the Conqueror had the Domesday Book made, listing who owned land and what it held."
+  },
+  {
+    "id": "uk-056",
+    "topic": "history",
+    "q": "In 1348, which disease killed about one third of the population of England?",
+    "options": [
+      "The Black Death",
+      "Smallpox",
+      "Cholera",
+      "Influenza"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Black Death, a form of plague, killed about one third of England's population."
+  },
+  {
+    "id": "uk-057",
+    "topic": "history",
+    "q": "Which king broke from the Church of Rome and set up the Church of England?",
+    "options": [
+      "Henry VIII",
+      "Henry VII",
+      "Edward VI",
+      "Richard III"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Henry VIII set up the Church of England after the Pope refused to let him divorce."
+  },
+  {
+    "id": "uk-058",
+    "topic": "history",
+    "q": "Who was the daughter of Henry VIII and Anne Boleyn?",
+    "options": [
+      "Elizabeth I",
+      "Mary I",
+      "Mary, Queen of Scots",
+      "Jane Seymour"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Elizabeth I was the daughter of Henry VIII and Anne Boleyn."
+  },
+  {
+    "id": "uk-059",
+    "topic": "history",
+    "q": "Where was William Shakespeare born?",
+    "options": [
+      "Stratford-upon-Avon",
+      "London",
+      "Oxford",
+      "York"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Shakespeare was born in Stratford-upon-Avon in 1564."
+  },
+  {
+    "id": "uk-060",
+    "topic": "history",
+    "q": "Which king was the target of the Gunpowder Plot in 1605?",
+    "options": [
+      "James I",
+      "Charles I",
+      "Henry VIII",
+      "William III"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Guy Fawkes and others planned to blow up the Houses of Parliament and kill James I."
+  },
+  {
+    "id": "uk-061",
+    "topic": "history",
+    "q": "Who led Parliament's army in the Civil War and later became Lord Protector?",
+    "options": [
+      "Oliver Cromwell",
+      "The Duke of Wellington",
+      "Robert Walpole",
+      "Charles II"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Oliver Cromwell led the Parliamentary army and ruled as Lord Protector after the king was executed."
+  },
+  {
+    "id": "uk-062",
+    "topic": "history",
+    "q": "What happened to King Charles I in 1649?",
+    "options": [
+      "He was executed",
+      "He was crowned",
+      "He fled to France and never returned",
+      "He signed the Magna Carta"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Charles I was executed in 1649 after losing the Civil War, and England became a republic for a time."
+  },
+  {
+    "id": "uk-063",
+    "topic": "history",
+    "q": "Who was invited back to become king in 1660, in what is called the Restoration?",
+    "options": [
+      "Charles II",
+      "James II",
+      "William III",
+      "George I"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "In 1660 Parliament invited Charles II back from exile to be king."
+  },
+  {
+    "id": "uk-064",
+    "topic": "history",
+    "q": "Who became king in the 'Glorious Revolution' of 1688?",
+    "options": [
+      "William of Orange",
+      "James II",
+      "George I",
+      "Charles II"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "William of Orange invaded in 1688 and became William III, ruling jointly with Mary."
+  },
+  {
+    "id": "uk-065",
+    "topic": "history",
+    "q": "What did the Bill of Rights of 1689 confirm?",
+    "options": [
+      "The rights of Parliament and the limits of the king's power",
+      "The right of women to vote",
+      "The end of the slave trade",
+      "The creation of the NHS"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Bill of Rights confirmed Parliament's rights and limited the monarch's power."
+  },
+  {
+    "id": "uk-066",
+    "topic": "history",
+    "q": "In which year did the Act of Union create the Kingdom of Great Britain?",
+    "options": [
+      "1707",
+      "1066",
+      "1801",
+      "1922"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Act of Union of 1707 united England and Wales with Scotland as the Kingdom of Great Britain."
+  },
+  {
+    "id": "uk-067",
+    "topic": "history",
+    "q": "Who was defeated at the Battle of Culloden in 1746?",
+    "options": [
+      "Charles Edward Stuart (Bonnie Prince Charlie)",
+      "Napoleon",
+      "King Harold",
+      "Robert the Bruce"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Bonnie Prince Charlie's army was defeated at Culloden in 1746."
+  },
+  {
+    "id": "uk-068",
+    "topic": "history",
+    "q": "Who wrote the poem 'Auld Lang Syne'?",
+    "options": [
+      "Robert Burns",
+      "William Wordsworth",
+      "Dylan Thomas",
+      "William Shakespeare"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Robert Burns, Scotland's national poet, wrote 'Auld Lang Syne'."
+  },
+  {
+    "id": "uk-069",
+    "topic": "history",
+    "q": "Who commanded the British fleet at the Battle of Trafalgar in 1805?",
+    "options": [
+      "Admiral Nelson",
+      "The Duke of Wellington",
+      "Sir Francis Drake",
+      "Winston Churchill"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Admiral Nelson was killed at Trafalgar. Nelson's Column in Trafalgar Square remembers him."
+  },
+  {
+    "id": "uk-070",
+    "topic": "history",
+    "q": "Who defeated Napoleon at the Battle of Waterloo in 1815?",
+    "options": [
+      "The Duke of Wellington",
+      "Admiral Nelson",
+      "Oliver Cromwell",
+      "Robert Walpole"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Duke of Wellington defeated Napoleon at Waterloo in 1815."
+  },
+  {
+    "id": "uk-071",
+    "topic": "history",
+    "q": "In which year did it become illegal to trade slaves in British ships or from British ports?",
+    "options": [
+      "1807",
+      "1707",
+      "1833",
+      "1918"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Parliament made the slave trade illegal in 1807. Slavery itself was abolished in the British Empire in 1833."
+  },
+  {
+    "id": "uk-072",
+    "topic": "history",
+    "q": "Which MP was a leading campaigner against the slave trade?",
+    "options": [
+      "William Wilberforce",
+      "Robert Walpole",
+      "Clement Attlee",
+      "Isaac Newton"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "William Wilberforce was a leading campaigner in Parliament against the slave trade."
+  },
+  {
+    "id": "uk-073",
+    "topic": "history",
+    "q": "Who is often regarded as the founder of modern nursing?",
+    "options": [
+      "Florence Nightingale",
+      "Emmeline Pankhurst",
+      "Jane Austen",
+      "Elizabeth Fry"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Florence Nightingale nursed soldiers in the Crimean War and set up a nursing school in 1860."
+  },
+  {
+    "id": "uk-074",
+    "topic": "history",
+    "q": "What caused the famine in Ireland in the mid-1800s?",
+    "options": [
+      "The failure of the potato crop",
+      "A long war with France",
+      "A plague of rats",
+      "A ban on fishing"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Potato crops failed, and a million people died from disease and starvation."
+  },
+  {
+    "id": "uk-075",
+    "topic": "history",
+    "q": "Who was a leader of the campaign for women's right to vote?",
+    "options": [
+      "Emmeline Pankhurst",
+      "Florence Nightingale",
+      "Margaret Thatcher",
+      "Jane Austen"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Emmeline Pankhurst led the suffragettes, who campaigned for women's right to vote."
+  },
+  {
+    "id": "uk-076",
+    "topic": "history",
+    "q": "In which year did women get the right to vote at the same age as men?",
+    "options": [
+      "1928",
+      "1918",
+      "1945",
+      "1969"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Women over 30 got the vote in 1918; in 1928 women could vote at 21, the same age as men."
+  },
+  {
+    "id": "uk-077",
+    "topic": "history",
+    "q": "When did the First World War end?",
+    "options": [
+      "At 11 am on 11 November 1918",
+      "On 6 June 1944",
+      "On 1 January 1900",
+      "On 4 August 1914"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The war ended at 11 am on 11 November 1918, remembered on Remembrance Day."
+  },
+  {
+    "id": "uk-078",
+    "topic": "history",
+    "q": "Who was Prime Minister for most of the Second World War?",
+    "options": [
+      "Winston Churchill",
+      "Clement Attlee",
+      "Neville Chamberlain",
+      "Margaret Thatcher"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Winston Churchill became Prime Minister in 1940 and led the country through the war."
+  },
+  {
+    "id": "uk-079",
+    "topic": "history",
+    "q": "What was the Battle of Britain in 1940?",
+    "options": [
+      "An air battle between the RAF and the German air force",
+      "A sea battle off the coast of Spain",
+      "A land battle in Scotland",
+      "A battle in the English Civil War"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "In summer 1940 the RAF fought and won against the German air force over Britain."
+  },
+  {
+    "id": "uk-080",
+    "topic": "history",
+    "q": "Where did Allied forces land on D-Day, 6 June 1944?",
+    "options": [
+      "Normandy",
+      "Dunkirk",
+      "Gallipoli",
+      "Waterloo"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "On D-Day Allied forces landed in Normandy, France."
+  },
+  {
+    "id": "uk-081",
+    "topic": "history",
+    "q": "Which Prime Minister led the Labour government that created the NHS?",
+    "options": [
+      "Clement Attlee",
+      "Winston Churchill",
+      "Harold Wilson",
+      "Tony Blair"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Clement Attlee's Labour government created the welfare state and the NHS in 1948."
+  },
+  {
+    "id": "uk-082",
+    "topic": "history",
+    "q": "Who was the UK's first woman Prime Minister?",
+    "options": [
+      "Margaret Thatcher",
+      "Theresa May",
+      "Emmeline Pankhurst",
+      "Elizabeth I"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Margaret Thatcher became the first woman Prime Minister in 1979."
+  },
+  {
+    "id": "uk-083",
+    "topic": "history",
+    "q": "Whose work in the 1930s led to the development of the digital computer?",
+    "options": [
+      "Alan Turing",
+      "Isaac Newton",
+      "Charles Darwin",
+      "James Watt"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Alan Turing's idea of the 'Turing machine' was influential in developing computers."
+  },
+  {
+    "id": "uk-084",
+    "topic": "history",
+    "q": "Who invented the World Wide Web?",
+    "options": [
+      "Sir Tim Berners-Lee",
+      "Alan Turing",
+      "John Logie Baird",
+      "Sir Frank Whittle"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Sir Tim Berners-Lee invented the World Wide Web; it was first used in 1990."
+  },
+  {
+    "id": "uk-085",
+    "topic": "history",
+    "q": "Who developed the jet engine?",
+    "options": [
+      "Sir Frank Whittle",
+      "Sir Robert Watson-Watt",
+      "Alexander Fleming",
+      "John Logie Baird"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Sir Frank Whittle developed the jet engine in 1930."
+  },
+  {
+    "id": "uk-086",
+    "topic": "history",
+    "q": "Who developed the television in the 1920s?",
+    "options": [
+      "John Logie Baird",
+      "Alexander Graham Bell",
+      "Tim Berners-Lee",
+      "Isambard Kingdom Brunel"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "John Logie Baird, a Scot, developed television in the 1920s."
+  },
+  {
+    "id": "uk-087",
+    "topic": "society",
+    "q": "When is St Andrew's Day, the patron saint's day of Scotland?",
+    "options": [
+      "30 November",
+      "23 April",
+      "17 March",
+      "1 March"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "St Andrew's Day is on 30 November."
+  },
+  {
+    "id": "uk-088",
+    "topic": "society",
+    "q": "When is St George's Day, the patron saint's day of England?",
+    "options": [
+      "23 April",
+      "30 November",
+      "17 March",
+      "1 March"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "St George's Day is on 23 April."
+  },
+  {
+    "id": "uk-089",
+    "topic": "society",
+    "q": "When is St Patrick's Day, the patron saint's day of Northern Ireland?",
+    "options": [
+      "17 March",
+      "23 April",
+      "30 November",
+      "1 March"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "St Patrick's Day is on 17 March."
+  },
+  {
+    "id": "uk-090",
+    "topic": "society",
+    "q": "Which flower do people wear to remember those who died in wars?",
+    "options": [
+      "The poppy",
+      "The rose",
+      "The daffodil",
+      "The thistle"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "People wear poppies around Remembrance Day, 11 November."
+  },
+  {
+    "id": "uk-091",
+    "topic": "society",
+    "q": "What is Hogmanay?",
+    "options": [
+      "New Year's Eve celebrations in Scotland",
+      "A Welsh music festival",
+      "An English harvest festival",
+      "A Northern Irish saint's day"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Hogmanay is the Scottish name for New Year's Eve."
+  },
+  {
+    "id": "uk-092",
+    "topic": "society",
+    "q": "What is the day after Christmas Day called?",
+    "options": [
+      "Boxing Day",
+      "Easter Monday",
+      "Shrove Tuesday",
+      "Bonfire Night"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "26 December is Boxing Day, a public holiday."
+  },
+  {
+    "id": "uk-093",
+    "topic": "society",
+    "q": "Which is the UK's most popular sport?",
+    "options": [
+      "Football",
+      "Cricket",
+      "Rugby",
+      "Tennis"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Football is the UK's most popular sport."
+  },
+  {
+    "id": "uk-094",
+    "topic": "society",
+    "q": "What is the National Eisteddfod of Wales?",
+    "options": [
+      "A festival of music, literature and performance",
+      "A horse race",
+      "A rugby competition",
+      "A political party conference"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The National Eisteddfod is a major Welsh festival of music, literature and performance."
+  },
+  {
+    "id": "uk-095",
+    "topic": "society",
+    "q": "Which is the highest mountain in the UK?",
+    "options": [
+      "Ben Nevis",
+      "Snowdon",
+      "Scafell Pike",
+      "Slieve Donard"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Ben Nevis, in the Scottish Highlands, is the highest mountain in the UK."
+  },
+  {
+    "id": "uk-096",
+    "topic": "society",
+    "q": "Which is England's largest national park?",
+    "options": [
+      "The Lake District",
+      "The Peak District",
+      "Dartmoor",
+      "The New Forest"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Lake District is England's largest national park."
+  },
+  {
+    "id": "uk-097",
+    "topic": "society",
+    "q": "Who is the head of the Church of England?",
+    "options": [
+      "The monarch",
+      "The Prime Minister",
+      "The Archbishop of York",
+      "The Speaker"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The monarch is the head of the Church of England; the Archbishop of Canterbury is its spiritual leader."
+  },
+  {
+    "id": "uk-098",
+    "topic": "society",
+    "q": "What is the national church in Scotland?",
+    "options": [
+      "The Church of Scotland, a Presbyterian church",
+      "The Church of England",
+      "The Roman Catholic Church",
+      "There is no national church in Scotland"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Church of Scotland is Presbyterian and is governed by ministers and elders."
+  },
+  {
+    "id": "uk-099",
+    "topic": "society",
+    "q": "The Paralympic Games had their origins in which place?",
+    "options": [
+      "Stoke Mandeville hospital, Buckinghamshire",
+      "Wembley Stadium",
+      "Wimbledon",
+      "St Andrews"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Paralympics grew from work with injured soldiers at Stoke Mandeville hospital."
+  },
+  {
+    "id": "uk-100",
+    "topic": "society",
+    "q": "When is Mothering Sunday?",
+    "options": [
+      "Three weeks before Easter",
+      "On 14 February",
+      "The day after Christmas",
+      "On 31 October"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Mothering Sunday, or Mother's Day, is the Sunday three weeks before Easter."
+  },
+  {
+    "id": "uk-101",
+    "topic": "society",
+    "q": "When is Halloween?",
+    "options": [
+      "31 October",
+      "5 November",
+      "1 March",
+      "14 February"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Halloween, on 31 October, comes from an ancient pagan festival marking the start of winter."
+  },
+  {
+    "id": "uk-102",
+    "topic": "government",
+    "q": "What is the minimum age to vote in a general election in the UK?",
+    "options": [
+      "18",
+      "16",
+      "21",
+      "25"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "You must be 18 or over to vote in a UK general election."
+  },
+  {
+    "id": "uk-103",
+    "topic": "government",
+    "q": "Your vote in an election is secret.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Voting is in secret. No one can make you reveal how you voted."
+  },
+  {
+    "id": "uk-104",
+    "topic": "government",
+    "q": "To vote, your name must be on which list?",
+    "options": [
+      "The electoral register",
+      "The census",
+      "Hansard",
+      "The jury list"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Only people on the electoral register can vote."
+  },
+  {
+    "id": "uk-105",
+    "topic": "government",
+    "q": "Where does the Scottish Parliament sit?",
+    "options": [
+      "Edinburgh",
+      "Glasgow",
+      "London",
+      "Stirling"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Scottish Parliament sits in Edinburgh."
+  },
+  {
+    "id": "uk-106",
+    "topic": "government",
+    "q": "Where does the Northern Ireland Assembly sit?",
+    "options": [
+      "Stormont, in Belfast",
+      "Westminster",
+      "Cardiff Bay",
+      "Derry/Londonderry"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Northern Ireland Assembly sits at Stormont, in Belfast."
+  },
+  {
+    "id": "uk-107",
+    "topic": "government",
+    "q": "The UK is a constitutional monarchy.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The monarch is head of state, but the elected government makes political decisions."
+  },
+  {
+    "id": "uk-108",
+    "topic": "government",
+    "q": "Which Cabinet minister is responsible for the economy?",
+    "options": [
+      "The Chancellor of the Exchequer",
+      "The Home Secretary",
+      "The Foreign Secretary",
+      "The Speaker"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The Chancellor of the Exchequer is responsible for the economy."
+  },
+  {
+    "id": "uk-109",
+    "topic": "government",
+    "q": "Who usually becomes the Leader of the Opposition?",
+    "options": [
+      "The leader of the largest party not in government",
+      "The Speaker of the House of Commons",
+      "The oldest MP",
+      "A person chosen by the monarch"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The leader of the second-largest party in the House of Commons usually leads the Opposition."
+  },
+  {
+    "id": "uk-110",
+    "topic": "government",
+    "q": "Civil servants must be politically neutral.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Civil servants carry out government policy and must be politically neutral."
+  },
+  {
+    "id": "uk-111",
+    "topic": "government",
+    "q": "The Commonwealth is a voluntary association of countries, most of which were once part of the British Empire.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Membership is voluntary. The monarch is head of the Commonwealth."
+  },
+  {
+    "id": "uk-112",
+    "topic": "government",
+    "q": "In England and Wales, who usually hears minor criminal cases?",
+    "options": [
+      "Magistrates (Justices of the Peace)",
+      "A jury",
+      "The Supreme Court",
+      "The police"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Most minor criminal cases are dealt with in a Magistrates' Court."
+  },
+  {
+    "id": "uk-113",
+    "topic": "government",
+    "q": "What is the small claims procedure for?",
+    "options": [
+      "Settling minor disputes informally, without a lawyer",
+      "Claiming unemployment benefit",
+      "Electing local councillors",
+      "Appealing a prison sentence"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "The small claims procedure helps people settle minor disputes without a full court case."
+  },
+  {
+    "id": "uk-114",
+    "topic": "government",
+    "q": "Which TWO are duties of the police? Select TWO.",
+    "options": [
+      "Protect life and property",
+      "Prevent disturbances (keep the peace)",
+      "Decide sentences for criminals",
+      "Make new laws"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The police protect life and property, prevent disturbances, and prevent and detect crime."
+  },
+  {
+    "id": "uk-115",
+    "topic": "government",
+    "q": "In 2012 the public in England and Wales elected Police and Crime Commissioners for the first time.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Police and Crime Commissioners were first elected in November 2012."
+  },
+  {
+    "id": "uk-116",
+    "topic": "government",
+    "q": "What is council tax used for?",
+    "options": [
+      "Paying for local services",
+      "Paying for the NHS only",
+      "Funding political parties",
+      "Paying MPs' salaries"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Council tax helps pay for local services such as rubbish collection and libraries."
+  },
+  {
+    "id": "uk-117",
+    "topic": "government",
+    "q": "What do you need to pay National Insurance contributions and work legally?",
+    "options": [
+      "A National Insurance number",
+      "A passport from your home country",
+      "A driving licence",
+      "A library card"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "A National Insurance number tracks your contributions and is needed to work."
+  },
+  {
+    "id": "uk-118",
+    "topic": "government",
+    "q": "What is the minimum age to drive a car in the UK?",
+    "options": [
+      "17",
+      "16",
+      "18",
+      "21"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "You must be at least 17 to drive a car and need a driving licence."
+  }
 ]
