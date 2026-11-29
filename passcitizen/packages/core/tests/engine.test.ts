@@ -7,6 +7,8 @@ import {
 } from "../src/engine.ts";
 import { validatePack } from "../src/validate.ts";
 import { mayUseLiveAi, needsConsentPrompt, AI_CONSENT_VERSION } from "../src/ai-consent.ts";
+import { demoExplanation } from "../src/demo-tutor.ts";
+import { LANGUAGES } from "../src/languages.ts";
 
 const meta: PackMeta = JSON.parse(readFileSync(new URL("../packs/uk-life/pack.json", import.meta.url), "utf8"));
 const bank: Question[] = JSON.parse(readFileSync(new URL("../packs/uk-life/questions.json", import.meta.url), "utf8"));
@@ -93,4 +95,13 @@ test("AI consent: ask first, and ask again when the disclosure changes", () => {
   assert.equal(mayUseLiveAi(yes), true);
   assert.equal(mayUseLiveAi({ ...yes, allowed: false }), false);
   assert.equal(needsConsentPrompt({ ...yes, version: AI_CONSENT_VERSION - 1 }), true);
+});
+
+test("demo tutor: every app language has a phrase and the right answer is named", () => {
+  const q = bank.find((x) => x.answer.length === 2)!;
+  for (const l of LANGUAGES) {
+    const text = demoExplanation(q, l.code);
+    for (const a of q.answer) assert.ok(text.includes(q.options[a]), `${l.code} names the answer`);
+    if (l.code !== "en") assert.ok(!text.startsWith("The correct answer"), `${l.code} has its own phrase`);
+  }
 });

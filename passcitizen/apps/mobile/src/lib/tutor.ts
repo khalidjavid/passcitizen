@@ -6,7 +6,7 @@ export type TutorAnswer = {
   questionId: string;
   language: string;
   explanation: string;
-  source: "ai" | "built-in";
+  source: "ai" | "demo" | "built-in";
   notice?: string;
 };
 

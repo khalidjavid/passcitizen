@@ -13,7 +13,7 @@
 // Rate limit and daily cap are in memory, so they are per server instance. Before launch
 // swap them for Upstash (shared across instances). See ARCHITECTURE.md.
 import Anthropic from "@anthropic-ai/sdk";
-import { AI_ALLOWED_FIELDS, getLanguage, getPack, isCorrect, LANGUAGES, type Question } from "@passcitizen/core";
+import { AI_ALLOWED_FIELDS, demoExplanation, getLanguage, getPack, isCorrect, LANGUAGES, type Question } from "@passcitizen/core";
 
 const MAX_BODY_BYTES = 4_000;
 const MAX_FOLLOW_UP_CHARS = 500;
@@ -145,9 +145,10 @@ export async function POST(request: Request): Promise<Response> {
   // English with no follow-up: the built-in explanation already answers it.
   if (lang.code === "en" && !req.followUp) return json(request, builtIn);
 
-  if (limited(clientKey(request), Date.now())) return json(request, { error: "Too many tutor requests. Try again in a minute." }, 429);
   const ai = anthropic();
-  if (!ai) return json(request, { ...builtIn, notice: "The live tutor is not switched on yet." }, 503);
+  // No AI key yet: demo answer (no AI, no cost).
+  if (!ai) return json(request, { questionId: q.id, language: lang.code, explanation: demoExplanation(q, lang.code), source: "demo" });
+  if (limited(clientKey(request), Date.now())) return json(request, { error: "Too many tutor requests. Try again in a minute." }, 429);
   if (!underDailyCap()) return json(request, { ...builtIn, notice: "The live tutor is busy today. Here is the built-in explanation." }, 503);
 
   const { system, context } = prompt(q, req.chosen, lang.name, pack.meta.name);

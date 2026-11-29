@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
-  AI_CONSENT_VERSION, AI_DISCLOSURE, emptyProgress, getLanguage, getPack, isCorrect, isMulti, mayUseLiveAi,
+  AI_CONSENT_VERSION, AI_DISCLOSURE, DEMO_LABEL, emptyProgress, getLanguage, getPack, isCorrect, isMulti, mayUseLiveAi,
   needsConsentPrompt, optionOrder, rng, shuffle, updateQuestion, type AiConsent, type Progress,
 } from "@passcitizen/core";
 import { store } from "@/lib/store";
@@ -9,6 +9,7 @@ import { askTutor as callTutor, reportAnswer, type TutorAnswer } from "@/lib/tut
 import { colors, space } from "@/lib/theme";
 
 const PACK_ID = "uk-life";
+const RTL_START = /^[^A-Za-z0-9]*[֐-ࣿ]/;
 
 export default function Practice() {
   const pack = getPack(PACK_ID)!;
@@ -143,14 +144,19 @@ export default function Practice() {
               <Text style={styles.link}>{loading ? "Asking the tutor…" : lang === "en" ? "Explain more" : `Explain in ${getLanguage(lang).name}`}</Text>
             </Pressable>
           )}
-          {answer?.source === "ai" && (
+          {(answer?.source === "ai" || answer?.source === "demo") && (
             <View style={styles.tutor}>
-              <Text style={[styles.explain, getLanguage(answer.language).rtl && styles.rtl]}>{answer.explanation}</Text>
+              {answer.explanation.split("\n").map((line, n) => (
+                // Lay out each line in its own direction: Urdu/Arabic right-to-left, English left-to-right.
+                <Text key={n} style={[styles.explain, RTL_START.test(line) && styles.rtl]}>{line}</Text>
+              ))}
               <View style={styles.tutorFoot}>
-                <Text style={styles.small}>{AI_DISCLOSURE.label}</Text>
-                <Pressable onPress={report} disabled={reported} accessibilityRole="button" accessibilityLabel="Report this AI answer">
-                  <Text style={styles.report}>{reported ? "Reported. Thank you." : "Report"}</Text>
-                </Pressable>
+                <Text style={styles.small}>{answer.source === "demo" ? DEMO_LABEL : AI_DISCLOSURE.label}</Text>
+                {answer.source === "ai" && (
+                  <Pressable onPress={report} disabled={reported} accessibilityRole="button" accessibilityLabel="Report this AI answer">
+                    <Text style={styles.report}>{reported ? "Reported. Thank you." : "Report"}</Text>
+                  </Pressable>
+                )}
               </View>
             </View>
           )}

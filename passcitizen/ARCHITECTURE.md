@@ -81,7 +81,9 @@ Current:
   text on the server by id (the client can't inject its own text into the AI prompt).
 - `/api/tutor` answers English questions from the built-in explanation (no AI cost), limits each client
   to 6 requests a minute and 60 a day, and stops AI calls after `TUTOR_DAILY_CAP` per day. If the AI
-  declines, errors or has no key, the app still gets the built-in explanation. These limits are in
+  declines or errors, the app still gets the built-in explanation. With no `ANTHROPIC_API_KEY` set,
+  the tutor runs in **demo mode** (`packages/core/src/demo-tutor.ts`): the correct answer and the
+  built-in explanation, introduced in the learner's language and labelled "Demo answer". No AI, no cost. These limits are in
   memory (per server instance) until Upstash replaces them.
 - The tutor uses Claude (`claude-opus-5-5`, low effort) with Anthropic's server-side fallback turned on,
   so a declined answer is retried on a fallback model before we show the built-in explanation.
