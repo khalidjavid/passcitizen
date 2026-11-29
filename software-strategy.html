@@ -1,0 +1,203 @@
+<title>Software Bets 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; decision → two engines → roadmap timeline → gates → ranked table → why-not → evidence */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#131a2c; --muted:#5a6378; --line:#dde2eb;
+  --a:#2f4bd8; --a-soft:#e8ecfd; --b:#0d7f74; --b-soft:#e1f4f1; --hot:#b85f00; --hot-soft:#fcefdc;
+  --good:#1d7a4f; --bad:#b4233c;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --a:#8ea0ff; --a-soft:#1f2747; --b:#4fd1c0; --b-soft:#123330; --hot:#f0a23c; --hot-soft:#33240f;
+  --good:#5fd39a; --bad:#ff7d92; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --a:#8ea0ff; --a-soft:#1f2747; --b:#4fd1c0; --b-soft:#123330; --hot:#f0a23c; --hot-soft:#33240f;
+  --good:#5fd39a; --bad:#ff7d92; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.35rem} h3{font-size:1.12rem}
+p{margin:0} a{color:var(--a)} a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section,header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.05rem;color:var(--muted);max-width:68ch}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.verdict p{max-width:70ch}
+.engines{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.engine{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.engine.b{border-top-color:var(--b)}
+.tag{font-family:var(--mono);font-size:.72rem;color:var(--a)} .engine.b .tag{color:var(--b)}
+.score{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem}
+.route span{padding:2px 9px;border-radius:99px;background:var(--a-soft);color:var(--a);white-space:nowrap}
+.engine.b .route span{background:var(--b-soft);color:var(--b)}
+.route i{font-style:normal;color:var(--muted)}
+ul,ol{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:500}
+.timeline{display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:6px}
+.step{position:relative;padding:0 0 18px 20px;display:flex;flex-direction:column;gap:4px}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.step.a::before{border-color:var(--a)} .step.b::before{border-color:var(--b)} .step.hot::before{border-color:var(--hot);background:var(--hot)}
+.when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lane{font-size:.72rem;font-weight:600;padding:0 7px;border-radius:4px;margin-right:6px}
+.lane.a{background:var(--a-soft);color:var(--a)} .lane.b{background:var(--b-soft);color:var(--b)} .lane.h{background:var(--hot-soft);color:var(--hot)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.gate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.go{color:var(--good)} .stop{color:var(--bad)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.87rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.score{white-space:nowrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pa{background:var(--a-soft);color:var(--a)} .pb{background:var(--b-soft);color:var(--b)} .pw{color:var(--muted);border:1px solid var(--line)}
+.why li strong{font-weight:600}
+.note{font-size:.86rem;color:var(--muted);max-width:70ch}
+.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.budget div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.budget b{font-family:var(--mono);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.budget span{font-size:.82rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Strategic decision · Scan #2, software only · 15 Nov 2026</span>
+  <h1>Software Bets 2027</h1>
+  <p class="lede">Four analysts researched software in new-law markets, exam prep, WhatsApp business tools and AI subscription apps, running 102 searches between them. They brought back 15 ideas scored out of 40, which I weighed against the software ideas from scan #1. This page sets out what we build, in what order, in which countries, and when to stop.</p>
+</header>
+
+<section class="verdict">
+  <span class="eyebrow">The decision</span>
+  <h2>Build two engines, not two apps. Each one launches country after country.</h2>
+  <p>A one-off app earns money in one market. An <strong>engine</strong> is shared code we build once. Each new country then needs only a content or rules pack, translation and a local payment method, so the second country costs a fraction of the first. That's how a small team expands across many countries.</p>
+  <p><strong>Engine A, Exam Engine (consumer):</strong> AI tutors for mandatory, paid tests that many people fail. First product: UK citizenship test prep.<br><strong>Engine B, WhatsApp Business Engine (B2B):</strong> invoicing by voice note, sent through local legal channels. First product: UAE e-invoicing, which small firms must adopt by July 2027.</p>
+  <p class="note">Engine A launches first because it's cheaper, faster and has no partner dependency. Engine B starts with partner negotiations in week 1, so it's ready before the UAE deadlines.</p>
+</section>
+
+<section>
+  <h2>The two engines</h2>
+  <div class="engines">
+    <article class="engine">
+      <span class="tag">ENGINE A · Exam Engine · <span class="score">33/40</span></span>
+      <h3>PassCitizen: citizenship test prep with an AI tutor in your own language</h3>
+      <p>The question is in the test's language; the explanation comes in yours. The app has original practice questions, mock exams in the real format, spaced repetition and a "ready to book" score. Its AI tutor explains every wrong answer in Urdu, Hindi, Bengali, Arabic, Malayalam, Nepali, Tagalog and more.</p>
+      <div><h4>Why it wins</h4><ul>
+        <li>The tests are mandatory and cost money: the UK test is £50 per attempt</li>
+        <li>About 347k UK tests in 2025, with about 1 in 4 failed (Home Office data via a third-party site)</li>
+        <li>Current apps are English-only and earn under $10k a month, so no strong leader exists</li>
+        <li>Germany's 310-question catalogue is published in law (checked), so its question pack is almost free to build</li>
+        <li>Low platform risk: ChatGPT won't create curated exam packs with a readiness score</li>
+      </ul></div>
+      <div><h4>Country route</h4><div class="route"><span>UK</span><i>→</i><span>Germany</span><i>→</i><span>Canada</span><i>→</i><span>Netherlands</span><i>→</i><span>Australia</span><i>→</i><span>language tests (DTZ B1, JFT)</span></div></div>
+      <div><h4>Money</h4><p>£9.99 one-off pass pack or £3.99/week. AI cost is about £0.05–0.30 per user, for roughly 75–80% margin (estimate).</p></div>
+    </article>
+    <article class="engine b">
+      <span class="tag">ENGINE B · WhatsApp Business Engine · <span class="score">32/40</span></span>
+      <h3>InvoiceBot: legal e-invoices from a WhatsApp voice note</h3>
+      <p>The owner says "200 cartons to Al Noor Trading, 5% VAT." The bot builds the legally required e-invoice, the owner approves it, and it's sent through a licensed partner network. The bot also receives incoming invoices and exports everything for the accountant. It works in English, Arabic, Hindi, Urdu and Malayalam.</p>
+      <div><h4>Why it wins</h4><ul>
+        <li>The law creates the demand. UAE firms under AED 50M must choose an approved e-invoicing provider by 31 Mar 2027 and go live 1 Jul 2027, with fines reported at AED 5,000 a month</li>
+        <li>About 1.4M UAE companies, 95% of them small or medium</li>
+        <li>Existing tools are full accounting packages at AED 2,000–10,000 a year; none is WhatsApp-first or in South Asian languages</li>
+        <li>A partner's licensed network removes the months-long approval process</li>
+      </ul></div>
+      <div><h4>Country route</h4><div class="route"><span>UAE</span><i>→</i><span>Oman (Oct 2027)</span><i>→</i><span>Saudi Arabia</span><i>→</i><span>Malaysia</span><i>→</i><span>Singapore (2028)</span></div></div>
+      <div><h4>Second product on the same engine</h4><p>"Fiado", a credit ledger that reminds customers what they owe and includes a local payment link (Pix in Brazil, Mercado Pago in Mexico, M-Pesa in Kenya). It reuses most of the WhatsApp, voice and payment code and scored 33/40. Launch it once the engine exists.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Roadmap</h2>
+  <div class="timeline">
+    <div class="step a"><span class="when">Weeks 1–2 · 16–29 Nov</span><p><span class="lane a">A</span>Write the first 600 original Life in the UK questions (handbook facts only, never its text). Build the engine structure.</p><p><span class="lane b">B</span>Ask 3 approved e-invoicing partners (Qvalia, Cygnet, B2Brouter) for API pricing and minimum fees. Start 5-language waitlist pages.</p></div>
+    <div class="step a"><span class="when">Weeks 3–8 · Dec – 10 Jan</span><p><span class="lane a">A</span>Build the AI tutor in 10 languages with a native-speaker review of each, the mock exams, the paywall and store listings.</p><p><span class="lane b">B</span>If a partner deal is viable, build the invoice data model, voice/photo/text-to-invoice parsing and the WhatsApp flows. If not, switch Engine B's first product to Fiado in Brazil.</p></div>
+    <div class="step hot"><span class="when">Mid-January 2027</span><p><span class="lane h">Launch</span>PassCitizen UK goes live. Test £400 of Meta and TikTok ads across 3 language audiences.</p></div>
+    <div class="step a"><span class="when">February</span><p><span class="lane a">A</span>Add the Germany pack (the public 310-question catalogue, with the tutor in Turkish, Arabic, Ukrainian, Russian and Farsi).</p><p><span class="lane b">B</span>InvoiceBot pilot with 20 UAE firms during the voluntary phase.</p></div>
+    <div class="step hot"><span class="when">March</span><p><span class="lane h">Launch</span>Paid InvoiceBot launch before the 31 March provider deadline. <span class="lane a">A</span>Canada pack.</p></div>
+    <div class="step b"><span class="when">Q2–Q3 2027</span><p><span class="lane b">B</span>Oman (October deadline), Fiado in Brazil and Mexico. <span class="lane a">A</span>Netherlands and Australia packs, then a voice mode for language tests (German DTZ B1, Japanese JFT).</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Budget for the first 90 days</h2>
+  <div class="budget">
+    <div><b>$4–5k</b><span>Engine A plus the UK pack</span></div>
+    <div><b>$4–5k</b><span>Engine B plus the UAE product</span></div>
+    <div><b>$400–500</b><span>Ad test per product per country</span></div>
+    <div><b>~$1.5k</b><span>Germany and Canada packs, once the engine exists</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Decision gates</h2>
+  <div class="gates">
+    <div class="gate"><h4>PassCitizen UK, after £400</h4><p class="go">Scale if a paying user costs £8 or less and the free-to-paid rate is 5% or more.</p><p class="stop">Fix or stop if a paying user costs over £20. Before stopping, test another language mix.</p></div>
+    <div class="gate"><h4>InvoiceBot, partner check in week 2</h4><p class="go">Go if the partner charges €0.10 or less per invoice, with no large minimum fee.</p><p class="stop">If not, switch Engine B's first product to Fiado in Brazil and keep the same code.</p></div>
+    <div class="gate"><h4>InvoiceBot, after the pilot</h4><p class="go">Scale if at least 8 of the 20 pilot firms would pay AED 39 or more a month.</p><p class="stop">Stop the UAE launch if fewer than 4 would. Move to Saudi Arabia or Fiado.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>All software ideas, ranked</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th>Idea</th><th>Markets</th><th>Score</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>PassCitizen: citizenship test prep</td><td>UK → DE → CA → NL → AU</td><td class="score">33/40</td><td><span class="pill pa">Build now · A</span></td></tr>
+      <tr><td>Fiado: WhatsApp credit ledger with local payment links</td><td>BR → MX → CO → NG → KE → PH</td><td class="score">33/40</td><td><span class="pill pb">2nd product on B</span></td></tr>
+      <tr><td>InvoiceBot: WhatsApp e-invoicing</td><td>UAE → OM → KSA → MY → SG</td><td class="score">32/40</td><td><span class="pill pb">Build now · B</span></td></tr>
+      <tr><td>Job-scenario English speaking coach</td><td>BR, MX, TR, Gulf, ID, VN</td><td class="score">31/40</td><td><span class="pill pa">Later pack on A</span></td></tr>
+      <tr><td>Booking with deposits for salons and barbers</td><td>MX, BR, EG, PH, TR</td><td class="score">31/40</td><td><span class="pill pb">Later on B</span></td></tr>
+      <tr><td>EU "keep your Word/Excel invoice" bridge</td><td>PL, BE, HR, DE, FR</td><td class="score">31/40</td><td><span class="pill pw">Watch</span></td></tr>
+      <tr><td>UK driving theory with a native-language tutor</td><td>UK</td><td class="score">30/40</td><td><span class="pill pa">Pack on A once licensed</span></td></tr>
+      <tr><td>Migration language exams (DTZ B1, JFT, EPS-TOPIK)</td><td>DE, JP, KR</td><td class="score">30/40</td><td><span class="pill pa">Pack on A, Q3</span></td></tr>
+      <tr><td>Spanish/Portuguese faith companion</td><td>MX, BR, US Hispanic</td><td class="score">30/40</td><td><span class="pill pw">Watch</span></td></tr>
+      <tr><td>Native-language invoicing for immigrant sole traders</td><td>PL, ES</td><td class="score">30/40</td><td><span class="pill pw">Watch</span></td></tr>
+      <tr><td>Monthly-fee collector (Brazil's recurring Pix)</td><td>BR first</td><td class="score">29/40</td><td><span class="pill pb">Feature of Fiado</span></td></tr>
+      <tr><td>Japan foreign licence conversion prep</td><td>JP</td><td class="score">28/40</td><td><span class="pill pa">Pack on A</span></td></tr>
+      <tr><td>Lecture-to-study-pack AI</td><td>ES, DE, TR</td><td class="score">27/40</td><td><span class="pill pw">Skip</span></td></tr>
+      <tr><td>Voice bookkeeping for market traders</td><td>KE, NG, ID</td><td class="score">27/40</td><td><span class="pill pb">Feature of Fiado</span></td></tr>
+      <tr><td>Saudi SVP trade-test prep</td><td>PK, IN, BD, NP</td><td class="score">26/40</td><td><span class="pill pa">Pack on A, B2B</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Most ideas fit inside one of the two engines, so choosing these two also buys options on 10 of the 15. Scan #1's physical-product ideas are dropped, following your instruction.</p>
+</section>
+
+<section>
+  <h2>Why not the others</h2>
+  <ul class="why">
+    <li><strong>English speaking coach:</strong> a proven market (Speak at about $100M a year), but crowded, and Google Translate's free practice mode keeps expanding. It works better later as a voice pack on the Exam Engine than as a standalone fight.</li>
+    <li><strong>Booking and AI receptionist bots:</strong> analysts report Meta has offered a free AI agent in WhatsApp Business since June 2026, and calendar features are on its roadmap. Only deposits and reminders stay defensible, so this waits.</li>
+    <li><strong>EU invoice bridge:</strong> Poland, Croatia, Belgium and Spain all offer free official invoicing apps, which cap the price.</li>
+    <li><strong>Faith app:</strong> Meta no longer allows targeting ads by religion, and Latin American users pay little per install.</li>
+    <li><strong>Fiado first?</strong> It ties for the top score, but cheap ledger apps (Treinta, Kippa) show micro-shops resist paying. Launching it on finished code is far cheaper than leading with it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Rules we never break</h2>
+  <ul>
+    <li>Never promise a pass, citizenship, a visa or a job in ads or the app.</li>
+    <li>Write original exam questions unless the official bank is public (Germany) or licensed (UK driving theory needs a DVSA licence).</li>
+    <li>Target ads by language and interests, never by ethnicity or religion.</li>
+    <li>Present InvoiceBot as software that sends through an approved partner, never as tax advice.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Evidence I checked myself</h2>
+  <ul>
+    <li>The German citizenship test question catalogue is part of the regulation text: 300 general and 160 state questions (<a href="https://www.gesetze-im-internet.de/einbtestv/anlage_1.html">gesetze-im-internet.de</a>)</li>
+    <li>UAE firms under AED 50M must choose a provider by 31 Mar 2027 and go live 1 Jul 2027. Multiple sources agree (<a href="https://www.banqup.com/resources/blog/uae-confirms-phased-e-invoicing-mandate-rollout">Banqup</a>, <a href="https://www.grantthornton.ae/insights/articles2/e-invoicing-in-the-uae-legal-foundations-phased-rollout-and-strategic-implications/">Grant Thornton</a>). Confirm with the Ministry of Finance before launch.</li>
+    <li>Life in the UK: 347,203 tests in 2025 and 75.4% passed in Q2 2026, from a third-party site citing Home Office tables (<a href="https://huntukvisasponsors.com/life-in-the-uk-test/pass-rate">source</a>). Check the official gov.uk table before relying on it.</li>
+  </ul>
+  <p class="note">Everything else comes from the analysts, with sources in their notes. Costs marked "estimate" are calculations. No idea has been tested with real ad money yet; the $400–500 tests are the real proof.</p>
+</section>
+</div>

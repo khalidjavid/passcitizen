@@ -1,0 +1,18 @@
+# dependencies and builds
+node_modules
+.next
+.expo
+dist
+web-build
+*.tsbuildinfo
+next-env.d.ts
+passcitizen/apps/mobile/ios
+passcitizen/apps/mobile/android
+
+# secrets and local settings
+.env
+.env*.local
+.claude/settings.local.json
+
+# generated upload bundle (rebuild from demand-test/)
+demand-test-site.zip

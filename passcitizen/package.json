@@ -1,0 +1,11 @@
+{
+  "name": "passcitizen",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "test": "npm run test -w @passcitizen/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "web": "npm run dev -w @passcitizen/web",
+    "mobile": "npm run start -w @passcitizen/mobile"
+  }
+}

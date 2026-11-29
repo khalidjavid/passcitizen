@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuemDeve – O fiado organizado no WhatsApp</title>
+<meta name="description" content="Anote o fiado por áudio no WhatsApp. O QuemDeve lembra seus clientes com educação, manda o QR Code Pix da sua conta e marca como pago.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.PAGE_TEXT = {
+  payNote: "Estamos abrindo as primeiras vagas em janeiro de 2027. Entre na lista e garanta o preço de lançamento. Você não paga nada agora.",
+  freeNote: "Vamos te chamar quando abrir. O plano grátis cobre até 10 clientes.",
+  sending: "Enviando…", error: "Não foi enviado. Confira sua conexão e tente de novo."
+};</script>
+</head>
+<body class="quemdeve" data-page="quemdeve">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><i></i>QuemDeve</a>
+  <button class="link" data-open="free">Começar grátis</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <span class="kicker">Para mercadinho, salão, oficina e quem vende fiado</span>
+    <h1>Pare de ser o chato que cobra. Deixe o QuemDeve lembrar.</h1>
+    <p class="lede">Anote o fiado mandando um áudio no WhatsApp. O QuemDeve manda lembretes educados para o cliente, com o QR Code Pix da sua conta, e marca como pago quando o dinheiro cai.</p>
+    <div class="ctas">
+      <button class="btn" data-open="pay">Quero o QuemDeve – R$ 29/mês</button>
+      <button class="btn ghost" data-open="free">Começar grátis</button>
+    </div>
+    <p class="fineprint">Grátis até 10 clientes. O dinheiro cai direto na sua conta, nunca passa por nós.</p>
+  </div>
+  <div class="phone" aria-label="Exemplo: anotar fiado por áudio e lembrete com Pix">
+    <div class="screen">
+      <div class="bar"><span>QuemDeve</span><span>WhatsApp</span></div>
+      <div class="bubble me">🎤 "Dona Maria levou o gás, 120 reais, paga dia 10"<small>Você · 0:04</small></div>
+      <div class="bubble them">Anotado ✅ Dona Maria: R$ 120,00, vence dia 10. Lembro ela no dia 9?<small>QuemDeve</small></div>
+      <div class="bubble me">Pode lembrar<small>Você</small></div>
+      <div class="bubble them">Dia 10: Dona Maria pagou R$ 120,00 pelo Pix 🎉 Hoje você tem R$ 860,00 para receber de 7 clientes.<small>QuemDeve</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Como funciona</h2>
+  <div class="grid">
+    <div class="card"><span class="stat">1</span><h3>Anote por áudio ou texto</h3><p>"Seu João, 45 reais, pão e leite." Sem planilha e sem caderninho.</p></div>
+    <div class="card"><span class="stat">2</span><h3>O lembrete vai sozinho</h3><p>No dia que você escolher, com uma mensagem educada e o QR Code Pix da sua conta.</p></div>
+    <div class="card"><span class="stat">3</span><h3>Pagou, baixou</h3><p>Quando o Pix cai, o QuemDeve marca como pago e te avisa. Toda semana você recebe o resumo de quem deve.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="price">
+    <div><h2>Simples assim</h2><p>Grátis até 10 clientes. Depois, R$ 29/mês para clientes ilimitados.</p></div>
+    <div><div class="amount">R$ 29</div><button class="btn" data-open="pay">Quero o QuemDeve</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>O QuemDeve organiza vendas a prazo entre você e seus próprios clientes. Não é empréstimo, não é cobrança de terceiros e não guarda o seu dinheiro.</p>
+  <p><a href="../privacy/index.html">Privacidade</a></p>
+</div></footer>
+
+<dialog id="join"><div class="dlg">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <h2>Entre na lista do QuemDeve</h2>
+  <p class="note" data-note></p>
+  <form name="quemdeve" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="quemdeve">
+    <input type="hidden" name="intent"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
+    <p hidden><label>Deixe vazio <input name="bot-field"></label></p>
+    <label for="qd-phone">WhatsApp com DDD<input id="qd-phone" type="tel" name="whatsapp" required autocomplete="tel" placeholder="(11) 91234-5678"></label>
+    <label for="qd-type">Tipo de negócio
+      <select id="qd-type" name="business" required>
+        <option value="">Escolha…</option><option>Mercadinho ou mercearia</option><option>Salão, barbearia ou estética</option><option>Oficina ou conserto</option><option>Lanchonete ou restaurante</option><option>Vendo por conta própria (revenda, marmita, roupa)</option><option>Outro</option>
+      </select></label>
+    <label for="qd-count">Quantos clientes compram fiado com você?
+      <select id="qd-count" name="customers">
+        <option value="">Escolha…</option><option>Até 10</option><option>11 a 50</option><option>Mais de 50</option>
+      </select></label>
+    <button class="btn" type="submit">Entrar na lista</button>
+    <p data-status aria-live="polite"></p>
+    <p class="small">Só vamos falar com você sobre o QuemDeve. <a href="../privacy/index.html">Privacidade</a></p>
+  </form>
+  <div data-thanks hidden><h3>Pronto, você está na lista.</h3><p>Vamos te chamar no WhatsApp assim que abrir.</p></div>
+</div></dialog>
+
+<div id="consent" hidden><div class="wrap">
+  <p>Usamos cookies para medir como nossos anúncios funcionam. Você pode recusar e o site continua igual.</p>
+  <div class="ctas"><button class="btn" data-consent="yes">Aceitar</button><button class="btn ghost" data-consent="no">Recusar</button></div>
+</div></div>
+
+<script src="../config.js"></script>
+<script src="../assets/track.js"></script>
+</body>
+</html>

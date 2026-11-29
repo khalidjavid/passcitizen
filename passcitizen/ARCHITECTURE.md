@@ -1,0 +1,93 @@
+# PassCitizen architecture
+
+One codebase, three places it runs: **iPhone, Android and the web**, plus one server.
+
+```
+passcitizen/
+├─ packages/core      Shared logic: exam engine, question packs, pack checker, AI-consent text.
+│                     Plain TypeScript, no React, no browser or server code. Tested with `npm test`.
+├─ apps/mobile        The app. Expo (React Native) + Expo Router.
+│                     Builds the iOS app, the Android app AND the web app from the same screens.
+└─ apps/web           Next.js on Vercel: marketing website (good for Google) + the API server
+                      that all three platforms call (/api/tutor now; payments and accounts next).
+```
+
+## Commands (run from the `passcitizen` folder)
+
+| What | Command |
+|---|---|
+| Install everything | `npm install` |
+| Run the core tests | `npm test` |
+| Typecheck all three parts | `npm run typecheck` |
+| Start the app (scan QR with Expo Go, or press `w` for web) | `npm run mobile` |
+| Start the website + API | `npm run web` |
+| Build the app for web | `npm run export:web -w @passcitizen/mobile` |
+| Build the iOS / Android apps in the cloud | `cd apps/mobile` then `npx eas-cli@latest build --platform ios` (or `android`) |
+
+## Rules that keep this working
+
+1. **Logic goes in `packages/core`, screens go in `apps/mobile`, secrets stay in `apps/web`.**
+   Anything both the app and the server need (scoring, pack data, consent text) lives in core.
+2. **One React version across the repo.** The website pins the same `react` version as Expo.
+   Duplicate React breaks the app at runtime. Check with `npm ls react` after any upgrade, and
+   upgrade Expo with `npx expo install expo@<version> --fix`, then match `apps/web/package.json`.
+3. **Add phone libraries with `npx expo install <name>`** (inside `apps/mobile`), never plain
+   `npm install`, so versions match the Expo SDK.
+4. **Never create or edit `apps/mobile/ios` or `apps/mobile/android` by hand.** They're generated.
+   Native settings go in `apps/mobile/app.json`.
+5. **The apps never call the AI provider directly.** They call our server (`/api/tutor`), which holds
+   the API key, checks every field and (next step) rate-limits each user.
+6. **One app with many country packs**, never a separate app per country (App Store rule 4.3).
+
+## Store readiness (Apple App Store and Google Play)
+
+Done in this codebase:
+- [x] **AI consent before any data reaches the AI** (Apple 5.1.2(i), updated Nov 2025). Shared text in
+      `packages/core/src/ai-consent.ts`. Shown before the first live tutor use. "No thanks" keeps the
+      rest of the app working. Re-asked automatically when the text changes (`AI_CONSENT_VERSION`).
+- [x] **AI can be switched off any time** in Settings.
+- [x] **Only listed fields may leave the device for the AI** (`AI_ALLOWED_FIELDS`). The server rejects
+      anything else, so names, emails and payment details can't be sent by mistake.
+- [x] **"Delete my data"** in Settings.
+- [x] **No official-affiliation claims.** The home screen says the app is independent of the Home Office.
+- [x] **Real app functionality**, not a website in a wrapper (Apple 4.2): offline question packs,
+      practice, spaced review, readiness score.
+- [x] **Export-compliance flag** set in `app.json` (`ITSAppUsesNonExemptEncryption: false`).
+
+Still to do before submitting:
+- [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain.
+- [ ] App icon and splash screen artwork.
+- [ ] Label every AI answer "AI-generated. May contain mistakes." with a **Report** button
+      (text is ready in `AI_DISCLOSURE.label`; Google Play's AI-content policy expects in-app reporting).
+- [ ] In-app purchases through **RevenueCat** (Apple and Google require their own billing for digital
+      content; Stripe only on the website). Then a **Restore purchases** button.
+- [ ] Accounts (Supabase Auth). Once accounts exist, account deletion must also delete server data.
+- [ ] Privacy policy that names the AI provider; App Store privacy label and Play Data Safety form
+      that match `AI_ALLOWED_FIELDS`.
+- [ ] Age-rating questionnaires answered honestly (they ask about AI/chat features).
+- [ ] Reviewer notes explaining the AI tutor, plus a demo account if login is added.
+- [ ] Check every item against the live guidelines on the day of submission. They change.
+
+Accounts to open now (they take time):
+- Apple Developer Program as an **organisation** ($99/year; needs a D-U-N-S number, which can take 1–2 weeks).
+- Google Play Console as an **organisation** ($25 once; avoids the 14-day closed test required of new personal accounts).
+
+## Security (current and planned)
+
+Current:
+- Security headers on every website and API response (`apps/web/next.config.ts`): HSTS, no framing,
+  no MIME sniffing, strict referrer, camera/mic/location blocked.
+- `/api/tutor` caps body size, accepts only known fields, type-checks each one, and looks up question
+  text on the server by id (the client can't inject its own text into the AI prompt).
+- Every question pack is checked automatically (`validatePack`) so broken content can't ship.
+
+Planned with the backend step:
+- Supabase Postgres with row-level security; all queries through a query builder (no SQL strings),
+  which blocks SQL injection.
+- Per-user rate limits (Upstash) on the tutor, login and forms; Cloudflare Turnstile on sign-up.
+- Monthly AI spend cap; Stripe and RevenueCat webhooks accepted only with valid signatures.
+- Sentry error tracking and uptime monitoring.
+
+Known item: `npm audit` reports 3 moderate warnings in Expo's build tooling (`minimatch` via
+`@expo/fingerprint`). They don't ship in the app. The suggested `--force` fix would downgrade Expo
+to SDK 52, so leave it until Expo releases an update.

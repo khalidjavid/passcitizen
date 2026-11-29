@@ -1,0 +1,180 @@
+<title>Demand Test Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Summary → products → setup steps → ad sheets per product → reading results → rules */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#131a2c; --muted:#5a6378; --line:#dde2eb;
+  --a:#17407a; --a-soft:#e6eef9; --t:#c2431f; --t-soft:#fbe9e3; --q:#0f7a4f; --q-soft:#e2f4ea;
+  --good:#1d7a4f; --bad:#b4233c; --code:#eef1f6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --a:#8fb3ff; --a-soft:#1d2a47; --t:#ff9b7a; --t-soft:#3a2119; --q:#5fd3a0; --q-soft:#12332a;
+  --good:#5fd39a; --bad:#ff7d92; --code:#1f2538; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --a:#8fb3ff; --a-soft:#1d2a47; --t:#ff9b7a; --t-soft:#3a2119; --q:#5fd3a0; --q-soft:#12332a;
+  --good:#5fd39a; --bad:#ff7d92; --code:#1f2538; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:42px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.05rem} h2{font-size:1.3rem} h3{font-size:1.05rem}
+p{margin:0} a{color:var(--a)}
+section,header{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.05rem;color:var(--muted);max-width:68ch}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prod{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.prod.t{border-top-color:var(--t)} .prod.q{border-top-color:var(--q)}
+.prod .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.prod p{font-size:.9rem;color:var(--muted)}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:12px}
+ol.steps li{padding-left:4px}
+ol.steps li strong{display:block}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+code{font-family:var(--mono);font-size:.82rem;background:var(--code);padding:1px 6px;border-radius:4px;word-break:break-all}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sheet.a{border-left:4px solid var(--a)} .sheet.t{border-left:4px solid var(--t)} .sheet.q{border-left:4px solid var(--q)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;font-size:.92rem}
+.kv dt{color:var(--muted);font-weight:500} .kv dd{margin:0;min-width:0}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.ad{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;min-width:0}
+.ad .tag{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.ad .head{font-weight:600}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.go{color:var(--good);font-weight:600} .stop{color:var(--bad);font-weight:600}
+.note{font-size:.86rem;color:var(--muted);max-width:70ch}
+.callout{background:var(--a-soft);border-radius:10px;padding:14px 16px;font-size:.92rem}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Demand test · runs 7 days · total budget about $450</span>
+  <h1>Demand Test Playbook</h1>
+  <p class="lede">We'll run real ads for three product ideas before building any more of them. Each idea has a page with a real price on it. People who click the price button and leave their details are telling us they would pay. Whichever idea gets the most of those per dollar of ads is the one we build.</p>
+</header>
+
+<section>
+  <h2>The three ideas being tested</h2>
+  <div class="products">
+    <div class="prod"><span class="meta">UK · English page</span><h3>PassCitizen</h3><p>Life in the UK test prep with an AI tutor in 11 languages. £9.99 one-off.</p></div>
+    <div class="prod t"><span class="meta">Brazil + Mexico · PT / ES pages</span><h3>TalkReady</h3><p>AI voice coach for English at work: interviews, hotels, call centres. About $5 a month.</p></div>
+    <div class="prod q"><span class="meta">Brazil · PT page</span><h3>QuemDeve</h3><p>WhatsApp tool that tracks credit customers and sends Pix reminders. Free up to 10 customers, then R$ 29 a month.</p></div>
+  </div>
+  <p class="callout">Every page says clearly that the product opens in January 2027 and that nothing is charged today. If we don't build an idea, we email its waitlist to say so. That keeps the test honest and protects our name.</p>
+</section>
+
+<section>
+  <h2>Setup (about 1 hour, once)</h2>
+  <ol class="steps">
+    <li><strong>Fill in the privacy page.</strong>Open <code>privacy/index.html</code> in Notepad. Replace <code>[YOUR COMPANY NAME, COUNTRY]</code>, <code>[YOUR CONTACT EMAIL]</code> and <code>[DATE YOU PUBLISH]</code>. Ads that collect emails need a real contact.</li>
+    <li><strong>Create a free Netlify account and upload the site.</strong>Go to <code>app.netlify.com/drop</code> and drag the whole <code>demand-test</code> folder onto the page. You get a web address such as <code>something.netlify.app</code>. Rename it under Site settings, for example <code>launchsoon-apps.netlify.app</code>.</li>
+    <li><strong>Turn on form saving.</strong>In Netlify open your site → Forms → enable form detection, then upload the folder once more. You should see four forms: <code>passcitizen</code>, <code>talkready-pt</code>, <code>talkready-es</code>, <code>quemdeve</code>. Add an email notification so each sign-up reaches you.</li>
+    <li><strong>Test a sign-up yourself.</strong>Open each page on your phone, click the price button and submit a test entry. Check it appears under Forms, then delete it.</li>
+    <li><strong>Create the Meta pixel.</strong>In Meta Business Suite go to Events Manager → Connect data → Web → Meta pixel. Copy the ID (numbers only) into <code>config.js</code> next to <code>metaPixelId</code> and upload the folder again. A TikTok pixel is optional for this test.</li>
+    <li><strong>Create the ads</strong> using the sheets below. Use the same settings for every product so the comparison is fair.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Campaign settings (the same for all)</h2>
+  <dl class="kv">
+    <dt>Objective</dt><dd>Traffic → optimise for <strong>Landing page views</strong>. This keeps all four tests equal; we count sign-ups in Netlify.</dd>
+    <dt>Placements</dt><dd>Advantage+ placements (Facebook, Instagram, Reels).</dd>
+    <dt>Run time</dt><dd>7 days. Don't edit ads in the first 3 days.</dd>
+    <dt>Ads per product</dt><dd>3 ads, one per hook below. Use a screenshot of the phone image from the page, or a short screen recording of the page.</dd>
+    <dt>Web address</dt><dd>Your site address + the page path + the tracking tag shown in each sheet. The tag tells us which ad brought each sign-up.</dd>
+  </dl>
+</section>
+
+<section class="sheet a">
+  <span class="eyebrow">Ad sheet 1</span><h2>PassCitizen, United Kingdom</h2>
+  <dl class="kv">
+    <dt>Budget</dt><dd>£17 per day for 7 days (about £120)</dd>
+    <dt>Location</dt><dd>United Kingdom</dd>
+    <dt>Age</dt><dd>22–55</dd>
+    <dt>Languages</dt><dd>Urdu, Hindi, Bengali, Punjabi, Arabic, Malayalam, Nepali, Tagalog, Romanian (Meta's "Languages" setting under Audience)</dd>
+    <dt>Link</dt><dd><code>/passcitizen/?utm_source=meta&amp;utm_campaign=pc-uk&amp;utm_content=hook1</code> (change hook1 to hook2, hook3 per ad)</dd>
+  </dl>
+  <div class="ads">
+    <div class="ad"><span class="tag">hook1</span><span class="head">The Life in the UK test is English-only. Your tutor doesn't have to be.</span><span>Practise the real 24-question test. Every mistake explained in Urdu, Hindi, Bengali, Arabic and 7 more languages.</span><span class="tag">Headline: Pass the Life in the UK test</span></div>
+    <div class="ad"><span class="tag">hook2</span><span class="head">Around 1 in 4 Life in the UK tests end in a fail. Each retake costs £50.</span><span>Timed mock tests in the real format, plus a tutor who explains every wrong answer in your language. £9.99 one-off.</span><span class="tag">Headline: Practise before you pay £50 again</span></div>
+    <div class="ad"><span class="tag">hook3</span><span class="head">Got a question wrong? See why, in your own language.</span><span>PassCitizen turns every mistake into a short explanation you understand. Get 20 free practice questions.</span><span class="tag">Headline: 20 free practice questions</span></div>
+  </div>
+  <p class="note">Meta rule: never ask about or imply someone's nationality or immigration status ("Are you an immigrant?"). Target by language and keep the copy about the test.</p>
+</section>
+
+<section class="sheet t">
+  <span class="eyebrow">Ad sheet 2</span><h2>TalkReady, Brazil and Mexico</h2>
+  <dl class="kv">
+    <dt>Budget</dt><dd>$11 per day each for Brazil and Mexico (about $75 each, two ad sets)</dd>
+    <dt>Locations</dt><dd>Brazil (Portuguese page) · Mexico (Spanish page)</dd>
+    <dt>Age</dt><dd>20–40</dd>
+    <dt>Interests</dt><dd>Leave broad, or add "English language" and "job hunting"</dd>
+    <dt>Links</dt><dd><code>/talkready/pt/?utm_source=meta&amp;utm_campaign=tr-br&amp;utm_content=hook1</code><br><code>/talkready/es/?utm_source=meta&amp;utm_campaign=tr-mx&amp;utm_content=hook1</code></dd>
+  </dl>
+  <div class="ads">
+    <div class="ad"><span class="tag">hook1 · PT</span><span class="head">Sua entrevista em inglês é na quinta. Treine hoje à noite.</span><span>Um coach de voz com IA que ensaia a entrevista com você e corrige em português.</span><span class="tag">ES: Tu entrevista en inglés es el jueves. Practica esta noche.</span></div>
+    <div class="ad"><span class="tag">hook2 · PT</span><span class="head">Você entende inglês, mas trava na hora de falar?</span><span>Treine conversas reais do trabalho: entrevista, hotel, atendimento. Nota de fluência a cada resposta.</span><span class="tag">ES: ¿Entiendes inglés pero te trabas al hablar?</span></div>
+    <div class="ad"><span class="tag">hook3 · PT</span><span class="head">"Tell me about yourself." Você sabe responder?</span><span>Ensaie com uma IA até sair natural. Sem cobrança semanal, cancele com um toque.</span><span class="tag">ES: "Tell me about yourself." ¿Sabes qué contestar?</span></div>
+  </div>
+  <p class="note">Meta rule: don't promise jobs, hiring or higher pay. Talk about confidence and practice.</p>
+</section>
+
+<section class="sheet q">
+  <span class="eyebrow">Ad sheet 3</span><h2>QuemDeve, Brazil</h2>
+  <dl class="kv">
+    <dt>Budget</dt><dd>$21 per day for 7 days (about $150)</dd>
+    <dt>Location</dt><dd>Brazil</dd>
+    <dt>Age</dt><dd>25–60</dd>
+    <dt>Interests</dt><dd>Small business, WhatsApp Business, entrepreneurship (or broad)</dd>
+    <dt>Link</dt><dd><code>/quemdeve/?utm_source=meta&amp;utm_campaign=qd-br&amp;utm_content=hook1</code></dd>
+  </dl>
+  <div class="ads">
+    <div class="ad"><span class="tag">hook1</span><span class="head">Pare de ser o chato que cobra. Deixe o QuemDeve lembrar.</span><span>Anote o fiado por áudio no WhatsApp. O lembrete com Pix vai sozinho para o cliente.</span><span class="tag">Headline: O fiado organizado no WhatsApp</span></div>
+    <div class="ad"><span class="tag">hook2</span><span class="head">Ainda anota fiado no caderninho?</span><span>Mande um áudio: "Dona Maria, 120 reais, gás". Pronto, está anotado e o lembrete está marcado.</span><span class="tag">Headline: Grátis até 10 clientes</span></div>
+    <div class="ad"><span class="tag">hook3</span><span class="head">Quanto você tem para receber hoje?</span><span>O QuemDeve te mostra toda semana quem deve, quanto e desde quando. E avisa quando o Pix cai.</span><span class="tag">Headline: Saiba quem te deve</span></div>
+  </div>
+  <p class="note">If Meta asks, this is not a "Credit" special ad category: we don't offer loans or credit, we organise a shop's own sales. If an ad is rejected anyway, appeal or switch to hook2.</p>
+</section>
+
+<section>
+  <h2>How we pick the winner</h2>
+  <p>After 7 days, export two things and send them to me:</p>
+  <ul>
+    <li>Netlify → Forms → each form → <strong>Download as CSV</strong></li>
+    <li>Meta Ads Manager → Campaigns: <strong>amount spent</strong> and <strong>landing page views</strong> per campaign (a screenshot is fine)</li>
+  </ul>
+  <p>The key number is the <strong>cost per "price-button" sign-up</strong>: ad spend divided by sign-ups whose <code>intent</code> column says <code>pay</code>. Those people clicked the price before joining.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Product</th><th>First-year revenue per customer</th><th>Go if a "pay" sign-up costs</th><th>Stop if it costs more than</th></tr></thead>
+    <tbody>
+      <tr><td>PassCitizen</td><td class="num">£9.99</td><td class="num go">£2 or less</td><td class="num stop">£5</td></tr>
+      <tr><td>TalkReady (BR / MX)</td><td class="num">about $25 (yearly plan)</td><td class="num go">$5 or less</td><td class="num stop">$12</td></tr>
+      <tr><td>QuemDeve</td><td class="num">about $30 (6 months at R$ 29)</td><td class="num go">$6 or less</td><td class="num stop">$15</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Why these lines: we assume roughly 1 in 5 "pay" sign-ups actually buy when we open. That's an estimate to check at launch, not a fact. If an idea passes the "Go" line, each paying customer costs us at most their first-year revenue. Also watch the sign-up rate: under 5% of landing page views usually means the message or price is wrong.</p>
+  <p><strong>Decision:</strong> build the idea with the lowest cost per "pay" sign-up relative to its "Go" line. If two pass, build the cheaper one first. If none pass, we change the message or price on the best one and run a second week before writing more code.</p>
+</section>
+
+<section>
+  <h2>Rules during the test</h2>
+  <ul>
+    <li>Don't change budgets or ads in the first 3 days; Meta needs time to learn.</li>
+    <li>After day 3 you may pause an ad with almost no clicks, but keep at least 2 ads per product running.</li>
+    <li>Never reply to sign-ups with a promise of a pass, a job or a date we can't keep.</li>
+    <li>Don't delete form entries. They're the result.</li>
+  </ul>
+</section>
+</div>

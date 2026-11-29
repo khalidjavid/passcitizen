@@ -1,0 +1,71 @@
+import { useCallback, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { router, useFocusEffect } from "expo-router";
+import { dueQuestions, emptyProgress, getLanguage, getPack, readiness, type Progress } from "@passcitizen/core";
+import { store } from "@/lib/store";
+import { colors, space } from "@/lib/theme";
+
+const PACK_ID = "uk-life";
+
+export default function Home() {
+  const pack = getPack(PACK_ID)!;
+  const [progress, setProgress] = useState<Progress>(emptyProgress());
+  const [lang, setLang] = useState("en");
+
+  useFocusEffect(
+    useCallback(() => {
+      store.loadProgress(PACK_ID).then(setProgress);
+      store.loadLanguage().then(setLang);
+    }, []),
+  );
+
+  const r = readiness(pack.questions, progress, pack.meta.mock);
+  const due = dueQuestions(pack.questions, progress, Date.now()).length;
+
+  return (
+    <ScrollView contentContainerStyle={styles.page}>
+      <Text style={styles.kicker}>{pack.meta.name}</Text>
+      <Text style={styles.h1}>
+        {lang === "en"
+          ? "Practise for the real test, one question at a time."
+          : `Practise in English. Understand in ${getLanguage(lang).name}.`}
+      </Text>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Readiness</Text>
+        <Text style={styles.big}>{r.score}%</Text>
+        <Text style={styles.muted}>{r.advice}</Text>
+        <Text style={styles.small}>
+          Seen {Math.round(r.coverage * 100)}% of {pack.questions.length} questions
+          {due > 0 ? ` · ${due} due for review` : ""}
+        </Text>
+      </View>
+
+      <Pressable style={styles.btn} onPress={() => router.push("/practice")} accessibilityRole="button">
+        <Text style={styles.btnText}>Start practice</Text>
+      </Pressable>
+      <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.push("/settings")} accessibilityRole="button">
+        <Text style={[styles.btnText, styles.ghostText]}>Language and settings</Text>
+      </Pressable>
+
+      <Text style={styles.small}>
+        Independent study app. Not affiliated with the Home Office. Questions are original and based on the official handbook.
+      </Text>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { padding: space.xl, gap: space.lg, maxWidth: 640, width: "100%", alignSelf: "center" },
+  kicker: { color: colors.accent, fontWeight: "700" },
+  h1: { fontSize: 28, fontWeight: "800", color: colors.fg, lineHeight: 34 },
+  card: { backgroundColor: colors.surface, borderRadius: 14, padding: space.lg, gap: space.sm },
+  label: { color: colors.muted, fontWeight: "600" },
+  big: { fontSize: 40, fontWeight: "800", color: colors.accent },
+  muted: { color: colors.muted, fontSize: 15 },
+  small: { color: colors.muted, fontSize: 13 },
+  btn: { backgroundColor: colors.accent, borderRadius: 12, paddingVertical: 15, alignItems: "center" },
+  btnText: { color: "#fff", fontWeight: "700", fontSize: 16 },
+  ghost: { backgroundColor: "transparent", borderWidth: 2, borderColor: colors.accent },
+  ghostText: { color: colors.accent },
+});

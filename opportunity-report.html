@@ -1,0 +1,233 @@
+<title>Opportunity Scan, November 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single reading column (max 880px); summary → ranked table → top-3 dossiers → watchlist → next scan */
+:root{
+  --bg:#f7f8fb; --surface:#ffffff; --fg:#141a2e; --muted:#5b637a; --line:#dfe3ec;
+  --accent:#2f4bd8; --accent-soft:#e7ebfd; --hot:#c46a00; --hot-soft:#fdf0de;
+  --good:#1d7a4f; --warn:#a15c00; --bad:#b4233c;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --accent:#8ea0ff; --accent-soft:#1f2747; --hot:#f0a23c; --hot-soft:#33240f;
+  --good:#5fd39a; --warn:#f0b35a; --bad:#ff7d92; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa2b8; --line:#2a3148;
+  --accent:#8ea0ff; --accent-soft:#1f2747; --hot:#f0a23c; --hot-soft:#33240f;
+  --good:#5fd39a; --warn:#f0b35a; --bad:#ff7d92; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.35rem}
+h3{font-size:1.15rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:12px}
+.lede{font-size:1.05rem;color:var(--muted);max-width:65ch}
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bet .n{font-family:var(--mono);color:var(--accent);font-size:.8rem}
+.bet strong{font-family:var(--display);font-size:1.05rem}
+.bet p{color:var(--muted);font-size:.9rem}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.score{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.p-build{background:var(--accent-soft);color:var(--accent)}
+.p-time{background:var(--hot-soft);color:var(--hot)}
+.p-watch{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.conf-h{color:var(--good)} .conf-m{color:var(--warn)} .conf-l{color:var(--bad)}
+.dossier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
+.total{font-family:var(--mono);font-size:1.4rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.total small{font-size:.8rem;color:var(--muted)}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 14px}
+.m{display:flex;flex-direction:column;gap:4px}
+.m span{font-size:.72rem;color:var(--muted);font-family:var(--mono)}
+.bar{display:flex;gap:3px}
+.bar i{flex:1;height:6px;border-radius:2px;background:var(--line)}
+.bar i.on{background:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 24px}
+.facts div{min-width:0}
+.facts h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:500}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.plan{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.plan ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.gate{display:flex;flex-wrap:wrap;gap:8px}
+.gate span{font-size:.82rem;padding:4px 10px;border-radius:6px;border:1px solid var(--line)}
+.gate .go{color:var(--good)} .gate .stop{color:var(--bad)}
+.fit{background:var(--hot-soft);color:var(--fg);border-radius:8px;padding:10px 14px;font-size:.9rem}
+.watch li{padding:2px 0}
+.muted{color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);max-width:65ch}
+@media (prefers-reduced-motion:no-preference){.bar i.on{transition:background .2s}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Strategic Analyst team · Scan #1 · 15 Nov 2026</span>
+  <h1>Opportunity Scan, November 2026</h1>
+  <p class="lede">Four analysts each took one research lane and ran 94 web searches between them. They kept 16 ideas that scored 22/35 or higher. I re-scored them all on one rubric, checked the key claims behind the leaders against their original sources, and picked three to build next.</p>
+</header>
+
+<section>
+  <h2>The three bets</h2>
+  <div class="bets">
+    <div class="bet"><span class="n">Build next · digital</span><strong>Fiber Ramp</strong><p>A 28-day "eat more fibre without the bloat" program, launched for the January resolutions window. US fibermaxxing searches rose 115% in 90 days (Google).</p></div>
+    <div class="bet"><span class="n">Build next · Gulf/South Asia</span><strong>Saudi Trade-Test Prep</strong><p>Urdu/Hindi, voice-first practice for the mandatory Saudi skills test (SVP), sold to workers and licensed to recruiters. 763k Pakistani workers went to the GCC in 2025.</p></div>
+    <div class="bet"><span class="n">Build next · physical</span><strong>Collar Flair charm drops</strong><p>Snap-on dog-collar charm packs released as themed drops. "Collar charms" is a top-growing pet product on TikTok Shop US, and the landed-cost margin is about 5–9x.</p></div>
+  </div>
+  <p class="note">Why this mix: each bet tests a different engine (a digital product with a seasonal spike, a niche regional B2B2C product, and a TikTok Shop physical product). They share no supply chain, so the team can run all three $300–500 tests in parallel and keep the winner.</p>
+</section>
+
+<section>
+  <h2>All 16 ideas, ranked</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th>#</th><th>Idea</th><th>Format</th><th>Buyer</th><th>Score</th><th>Confidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Fiber Ramp 28-day program</td><td>Web app + PDF</td><td>US/UK women 25–45</td><td class="score">26/35</td><td class="conf-h">Med-High</td><td><span class="pill p-build">Build next</span></td></tr>
+      <tr><td>2</td><td>Saudi SVP trade-test prep (Urdu/Hindi)</td><td>PWA + B2B licence</td><td>PK/IN Gulf-bound workers, recruiters</td><td class="score">26/35</td><td class="conf-m">Medium</td><td><span class="pill p-build">Build next</span></td></tr>
+      <tr><td>3</td><td>Collar Flair dog charm drops</td><td>Physical, TikTok Shop</td><td>US/UK dog owners 22–40</td><td class="score">25/35</td><td class="conf-m">Medium</td><td><span class="pill p-build">Build next</span></td></tr>
+      <tr><td>4</td><td>UAE Road Test prep in Hindi/Urdu/Malayalam</td><td>Video course + WhatsApp</td><td>South Asian learners in UAE</td><td class="score">25/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist #1</span></td></tr>
+      <tr><td>5</td><td>ZATCA Wave 25 e-invoicing setup service</td><td>Productised service</td><td>Saudi micro-businesses</td><td class="score">24/35</td><td class="conf-l">Med-Low</td><td><span class="pill p-time">Deadline 1 Feb</span></td></tr>
+      <tr><td>6</td><td>Round-arm-proof couch tray</td><td>Physical</td><td>US/UK renters</td><td class="score">25/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>7</td><td>Photo-to-needlepoint beginner kits</td><td>Physical, made-to-order</td><td>US/UK new crafters, gifting</td><td class="score">25/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>8</td><td>Self-tan back applicator kit (UK-first)</td><td>Physical</td><td>UK women 18–40</td><td class="score">24/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>9</td><td>Phone-Light January family kit</td><td>Physical + digital</td><td>UK/AU parents</td><td class="score">24/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>10</td><td>TradeSWMS: AI safety docs for AU electricians</td><td>SaaS</td><td>AU sole-trader sparkies</td><td class="score">24/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>11</td><td>LatePay UK: statutory-interest invoice chaser</td><td>SaaS</td><td>UK freelancers</td><td class="score">24/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>12</td><td>Magnetic washer/fridge shelf system</td><td>Physical</td><td>US/UK renters</td><td class="score">23/35</td><td class="conf-l">Med-Low</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>13</td><td>QuoteRescue: voice-note quotes for decorators</td><td>WhatsApp SaaS</td><td>UK painters</td><td class="score">23/35</td><td class="conf-l">Low-Med</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>14</td><td>Host Your First Mahjong Night course</td><td>Video course</td><td>US women 25–45</td><td class="score">22/35</td><td class="conf-l">Med-Low</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>15</td><td>Urdu WhatsApp COD verification</td><td>Shopify app</td><td>PK online sellers</td><td class="score">22/35</td><td class="conf-m">Medium</td><td><span class="pill p-watch">Watchlist</span></td></tr>
+      <tr><td>16</td><td>TutorNotes: AI parent progress reports</td><td>SaaS</td><td>Independent tutors</td><td class="score">21/35</td><td class="conf-l">Low</td><td><span class="pill p-watch">Parked</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">I re-scored some ideas. UAE Road Test went from 27 to 25 because its pass-rate data dates from 2015 and willingness to pay over free YouTube is unproven. Fiber Ramp went from 27 to 26 because Meta and Google restrict health-related ads. Self-tan and Phone-Light lost a point each for thin buyer evidence and a crowded field. Scores use seven dimensions rated 1–5: Demand, Pain, Buildability, Margin, Ad-ability, Competition gap, Durability.</p>
+</section>
+
+<section>
+  <h2>Build next: full dossiers</h2>
+
+  <article class="dossier">
+    <div class="dhead"><div><span class="eyebrow">Bet 1 · digital · launch 26 Dec</span><h3>Fiber Ramp: 28 days to 30g of fibre, without the bloat</h3></div><span class="total">26<small>/35</small></span></div>
+    <div class="meters">
+      <div class="m"><span>Demand 4</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="m"><span>Pain 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Build 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Margin 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Ad-ability 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Gap 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Durability 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+    </div>
+    <div class="facts">
+      <div><h4>What we build</h4><p>A mobile web app plus PDF. It raises fibre by about 5g a week over 28 days, with a daily "fibre plate" checklist, weekly grocery lists, 40 recipes and a bloating check-in. There is deliberately no food logging, because fibre-tracking apps are crowded. Price: $24 one-time, or $7.99/mo for ongoing recipes.</p></div>
+      <div><h4>Evidence (checked)</h4><ul>
+        <li>US "fibermaxxing" searches up 115% in 90 days, and fibre searches at an all-time high (<a href="https://blog.google/products-and-platforms/products/search/summergeist-google-trends/">Google, 23 Jun 2026</a>)</li>
+        <li>52% of consumers interested in trying fibermaxxing; PepsiCo's CEO says "fiber will be the next protein" (<a href="https://www.ksl.com/article/51438056/protein-is-so-last-year-why-fiber-is-the-next-big-thing">CNN/KSL</a>)</li>
+        <li>UK hashtag past 150M views; Ocado prune sales up 60% (<a href="https://www.cityam.com/?p=2407059">City AM</a>)</li>
+        <li>US Meta CPM falls to about $17 in January, from a $28 Q4 peak (<a href="https://www.stackmatix.com/blog/meta-advertising-cost">Stackmatix</a>)</li>
+      </ul></div>
+      <div><h4>Ad angle</h4><p>Hook: "You're fibermaxxing wrong, and that's why you're bloated." Creative: a 15-second video, plate by plate, of what 30g of fibre in one day looks like. Channels: TikTok and Reels.</p></div>
+      <div><h4>Risks</h4><ul><li>Health-ad policy: no weight-loss, GLP-1 or medical claims, and no before/after images</li><li>The word "maxxing" may fade, so build the brand around fibre itself</li><li>Free blog content is a substitute</li></ul></div>
+    </div>
+    <div class="plan"><h4 class="eyebrow">30-day launch plan</h4>
+      <ol><li>Days 1–7: hire a registered dietitian to review the plan and recipes (about $1k). Build a landing page with a waitlist.</li>
+      <li>Days 8–25: build the web app (Next.js + Stripe) and shoot 20 UGC-style videos (about $1k).</li>
+      <li>Days 26–30: soft launch, then the main push from 26 Dec to 31 Jan with $400 split across 3 hooks.</li></ol>
+      <div class="gate"><span class="go">Scale if cost per sale is $20 or less and checkout conversion is 2% or more</span><span class="stop">Kill if cost per sale is above $40 after $300 spent</span></div>
+    </div>
+  </article>
+
+  <article class="dossier">
+    <div class="dhead"><div><span class="eyebrow">Bet 2 · Gulf/South Asia · B2C + B2B</span><h3>Saudi Trade-Test Prep in Urdu &amp; Hindi</h3></div><span class="total">26<small>/35</small></span></div>
+    <div class="meters">
+      <div class="m"><span>Demand 4</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="m"><span>Pain 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Build 4</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="m"><span>Margin 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Ad-ability 4</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="m"><span>Gap 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Durability 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+    </div>
+    <div class="fit">This idea sits closest to training and recruitment. If that's your existing line of business (Orinex), you already have the audience, recruiter contacts and credibility this needs. That's the main reason it's in the top three.</div>
+    <div class="facts">
+      <div><h4>What we build</h4><p>A low-bandwidth web app covering 6 high-volume trades (electrician, plumber, AC technician, welder and others). It has 300+ multiple-choice questions per trade with voice read-out, short practical-task videos, timed mock tests, and a walkthrough of what happens at the test centre. Price: PKR 1,499 or ₹399 per trade. Recruiters and training centres pay $150–300/mo for a readiness dashboard.</p></div>
+      <div><h4>Evidence (checked)</h4><ul>
+        <li>The SVP skills test is mandatory for notified trades; the fee is $50 (about Rs14,100) as of Jan 2026 (<a href="https://arynews.tv/saudi-arabia-skill-verification-certificate-fee-2026">ARY News</a>)</li>
+        <li>763k Pakistani workers went to the GCC in 2025 (<a href="https://www.arabnews.pk/node/2642355">Arab News</a>)</li>
+        <li>India has assessed nearly 300k SVP candidates (<a href="https://www.psuconnect.in/news/nsdc-and-takamol-sign-mou-to-strengthen-skill-verification-for-indian-workers">PSU Connect</a>)</li>
+        <li>About 1 in 5 candidates fail; existing prep is English-only (<a href="https://open-exam-prep.com/practice/sa-svp-building-electrician">example</a>)</li>
+      </ul></div>
+      <div><h4>Ad angle</h4><p>An Urdu voiceover: "You must pass this test before going to Saudi: 5 questions that come up often." Lead magnet: a free 10-question mini-test on WhatsApp. Pakistan Meta CPMs are well under $1.50.</p></div>
+      <div><h4>Risks</h4><ul><li>Never promise a job, visa or pass. Sell it as "practice", not certification.</li><li>No official question bank exists, so trade experts must review the content</li><li>Low B2C prices mean the profit likely comes from B2B</li></ul></div>
+    </div>
+    <div class="plan"><h4 class="eyebrow">30-day launch plan</h4>
+      <ol><li>Days 1–7: pick the 6 trades and sign up 3 licensed overseas employment promoters (OEPs) or training centres in Rawalpindi or Lahore as pilot partners.</li>
+      <li>Days 8–24: commission Urdu question sets and videos from certified instructors (about $2.5k) and build the app with WhatsApp onboarding and JazzCash/Easypaisa payments (about $1.5k).</li>
+      <li>Days 25–30: run $300 of Meta/TikTok ads to the free mini-test and onboard the pilot partners.</li></ol>
+      <div class="gate"><span class="go">Scale if a WhatsApp lead costs $0.30 or less and 2 partners agree to pay</span><span class="stop">Kill if fewer than 3% of leads buy and no partner will pay</span></div>
+    </div>
+  </article>
+
+  <article class="dossier">
+    <div class="dhead"><div><span class="eyebrow">Bet 3 · physical · TikTok Shop</span><h3>Collar Flair: collectible dog-collar charm drops</h3></div><span class="total">25<small>/35</small></span></div>
+    <div class="meters">
+      <div class="m"><span>Demand 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Pain 2</span><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="m"><span>Build 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Margin 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Ad-ability 5</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="m"><span>Gap 3</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="m"><span>Durability 2</span><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="facts">
+      <div><h4>What we build</h4><p>Packs of 5 snap-on silicone charms for collars, harnesses and leashes, with breed, city and holiday themes and an optional name charm. v1 is 6 original designs. Price: $16–19 per pack, or 3 for $39. Landed cost is about $1.75–3.40 per pack (estimate, including tariffs).</p></div>
+      <div><h4>Evidence</h4><ul>
+        <li>"Collar Charms" ranks #1 on AfterShip's fastest-growing pet products list for TikTok Shop US (<a href="https://ecommerce.aftership.com/product-trend-list/fastest-growing-animals-pet-supplies-product-tiktok-shop-us">AfterShip</a>; dates on the page are inconsistent)</li>
+        <li>Wild One sells a 5-charm pack for $15 at Chewy and REI, so the price point holds at retail (<a href="https://wildone.com/products/flair-charms">Wild One</a>)</li>
+        <li>Soft-PVC charms cost about $0.12–0.40 each from the factory; molds are about $350 per design (<a href="https://www.globalsources.com/Plastic-keychain/PVC-keychain-1192984332p.htm">Global Sources</a>)</li>
+      </ul></div>
+      <div><h4>Ad angle</h4><p>"Your dog's collar is boring. Fix it in 5 seconds." An outfit-change video revealing the dog's breed charm. Lean on TikTok Shop affiliates (dog creators at 15–20% commission) more than cold ads, because each order is small.</p></div>
+      <div><h4>Risks</h4><ul><li>Fashion fad (12–18 months), so keep releasing new drops</li><li>Original designs only, no licensed characters</li><li>Chew safety: add a "supervised wear" warning and use phthalate-free material</li></ul></div>
+    </div>
+    <div class="plan"><h4 class="eyebrow">30-day launch plan</h4>
+      <ol><li>Days 1–10: design 12 charm concepts and post them organically on TikTok and Instagram. Pick the 6 with the most saves.</li>
+      <li>Days 11–20: order molds and 500 pieces per design (about $3k), get packaging cards printed, and set up a Shopify + TikTok Shop pre-order page.</li>
+      <li>Days 21–30: spend $150 testing pre-orders and send samples to 20 dog creators. Inventory arrives around week 6–7.</li></ol>
+      <div class="gate"><span class="go">Scale if a pre-order costs $12 or less and the average order is $30+</span><span class="stop">Kill if click-through stays under 1% across 3 hooks</span></div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <h2>Watchlist</h2>
+  <ul class="watch">
+    <li><strong>UAE Road Test prep (25)</strong>: about 1 in 3 learners passes and each retest costs Dh820+, but the data is old. Next bet if Bet 2 shows the language-course model works.</li>
+    <li><strong>ZATCA Wave 25 setup service (24)</strong>: ZATCA confirms the 1 Feb 2027 deadline and the SAR 187,500 threshold. It only pays if launched within 2–3 weeks. UAE e-invoicing in 2027 is the second wave.</li>
+    <li><strong>Round-arm couch tray (25)</strong>: "couch tray" searches up 212% over 2 years; reviews keep naming round arms as the problem. Check design patents first.</li>
+    <li><strong>Photo-to-needlepoint kits (25)</strong>: Etsy beginner-needlepoint searches up 208%. The risk is print quality, so make a prototype first.</li>
+    <li><strong>Self-tan back kit (24)</strong> and <strong>Phone-Light January (24)</strong>: real trends, but crowded categories with thin buyer evidence.</li>
+    <li><strong>TradeSWMS (24)</strong> and <strong>LatePay UK (24)</strong>: durable regulatory demand, but free tools keep prices down.</li>
+    <li class="muted">Lower: magnetic shelves (tariff risk), QuoteRescue, mahjong course, PK COD verification, TutorNotes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Coverage and next scan</h2>
+  <p>Lanes covered: AI micro-SaaS for small businesses · physical DTC products in the US/UK · Gulf and South Asia · rising trends for Q1 2027.</p>
+  <p class="muted">Next scan should cover B2B services for Gulf SMEs, education and certification for the Ramadan/back-to-school window, Pinterest Predicts 2027 (due Dec), and Amazon UK/EU physical niches.</p>
+  <p class="note">Evidence notes: every figure links to its source. Unit costs marked "estimate" are analyst calculations, not quotes. Buyer-language evidence was thin in several lanes, so read a sample of real reviews or comments before writing final ad copy.</p>
+</section>
+</div>

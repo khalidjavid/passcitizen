@@ -1,0 +1,16 @@
+{
+  "id": "uk-life",
+  "name": "Life in the UK test",
+  "country": "United Kingdom",
+  "examLanguage": "English",
+  "mock": { "questions": 24, "passMark": 18, "minutes": 45 },
+  "topics": [
+    { "id": "values", "name": "Values and principles" },
+    { "id": "what-is-uk", "name": "What is the UK" },
+    { "id": "history", "name": "History" },
+    { "id": "society", "name": "Modern society" },
+    { "id": "government", "name": "Government and the law" }
+  ],
+  "freeEvery": 4,
+  "price": { "amount": 999, "currency": "gbp", "label": "£9.99" }
+}

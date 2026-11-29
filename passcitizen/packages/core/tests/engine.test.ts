@@ -1,0 +1,96 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  buildMock, emptyProgress, freeSubset, isCorrect, optionOrder, readiness, rng, updateQuestion,
+  type PackMeta, type Question,
+} from "../src/engine.ts";
+import { validatePack } from "../src/validate.ts";
+import { mayUseLiveAi, needsConsentPrompt, AI_CONSENT_VERSION } from "../src/ai-consent.ts";
+
+const meta: PackMeta = JSON.parse(readFileSync(new URL("../packs/uk-life/pack.json", import.meta.url), "utf8"));
+const bank: Question[] = JSON.parse(readFileSync(new URL("../packs/uk-life/questions.json", import.meta.url), "utf8"));
+const DAY = 86_400_000;
+
+test("UK pack content is valid", () => {
+  assert.deepEqual(validatePack(meta, bank), []);
+});
+
+test("validator catches broken questions", () => {
+  const bad: Question[] = [
+    { id: "x1", topic: "history", q: "Which?", options: ["A", "B"], answer: [5], explain: "e" },
+    { id: "x1", topic: "nope", q: "Pick", options: ["A", "B", "C"], answer: [0, 1], explain: "e" },
+  ];
+  const errors = validatePack(meta, bad);
+  assert.ok(errors.some((e) => e.includes("out of range")));
+  assert.ok(errors.some((e) => e.includes("duplicate id")));
+  assert.ok(errors.some((e) => e.includes("unknown topic")));
+  assert.ok(errors.some((e) => e.includes("Select TWO")));
+});
+
+test("single and select-two answers are marked correctly", () => {
+  const single = bank.find((q) => q.answer.length === 1)!;
+  const multi = bank.find((q) => q.answer.length === 2)!;
+  assert.equal(isCorrect(single, single.answer), true);
+  assert.equal(isCorrect(single, [(single.answer[0] + 1) % single.options.length]), false);
+  assert.equal(isCorrect(multi, [...multi.answer].reverse()), true);
+  assert.equal(isCorrect(multi, [multi.answer[0]]), false);
+});
+
+test("mock has 24 unique questions covering every topic", () => {
+  const mock = buildMock(bank, meta.mock.questions, rng(42));
+  assert.equal(mock.length, 24);
+  assert.equal(new Set(mock.map((q) => q.id)).size, 24);
+  for (const t of meta.topics) assert.ok(mock.some((q) => q.topic === t.id), `missing topic ${t.id}`);
+});
+
+test("True/False keeps its order; other options are shuffled but complete", () => {
+  const tf = bank.find((q) => q.options[0] === "True")!;
+  assert.deepEqual(optionOrder(tf, rng(1)), [0, 1]);
+  const four = bank.find((q) => q.options.length === 4)!;
+  assert.deepEqual([...optionOrder(four, rng(7))].sort(), [0, 1, 2, 3]);
+});
+
+test("Leitner: right answers space out, a wrong answer resets", () => {
+  const now = 1_000_000;
+  let p = updateQuestion(undefined, true, now);
+  assert.equal(p.box, 1);
+  assert.equal(p.due, now + 1 * DAY);
+  p = updateQuestion(p, true, now);
+  assert.equal(p.box, 2);
+  assert.equal(p.due, now + 3 * DAY);
+  p = updateQuestion(p, false, now);
+  assert.equal(p.box, 0);
+  assert.equal(p.due, now);
+  assert.equal(p.seen, 3);
+  assert.equal(p.correct, 2);
+});
+
+test("readiness: not ready without mocks; ready after 3 strong mocks and good coverage", () => {
+  const progress = emptyProgress();
+  for (const q of bank) progress.questions[q.id] = { box: 4, due: 0, seen: 3, correct: 3 };
+  const before = readiness(bank, progress, meta.mock);
+  assert.equal(before.ready, false);
+  assert.ok(before.score <= 60);
+  progress.mocks.push({ at: 1, score: 22, total: 24 }, { at: 2, score: 23, total: 24 }, { at: 3, score: 21, total: 24 });
+  const after = readiness(bank, progress, meta.mock);
+  assert.equal(after.ready, true);
+  progress.mocks.push({ at: 4, score: 19, total: 24 });
+  assert.equal(readiness(bank, progress, meta.mock).ready, false, "a pass that's only just above the mark isn't 'ready'");
+});
+
+test("free tier covers every topic", () => {
+  const free = freeSubset(bank, meta.freeEvery);
+  assert.ok(free.length > 0 && free.length < bank.length);
+  for (const t of meta.topics) assert.ok(free.some((q) => q.topic === t.id), `free tier missing ${t.id}`);
+});
+
+test("AI consent: ask first, and ask again when the disclosure changes", () => {
+  assert.equal(needsConsentPrompt(null), true);
+  assert.equal(mayUseLiveAi(null), false);
+  const yes = { version: AI_CONSENT_VERSION, allowed: true, at: 1 };
+  assert.equal(needsConsentPrompt(yes), false);
+  assert.equal(mayUseLiveAi(yes), true);
+  assert.equal(mayUseLiveAi({ ...yes, allowed: false }), false);
+  assert.equal(needsConsentPrompt({ ...yes, version: AI_CONSENT_VERSION - 1 }), true);
+});
