@@ -5,6 +5,7 @@ import { DEMO_UNLOCK_NOTE, getPack, hasFullAccess, practiceBank, UNLOCK_BENEFITS
 import { billing } from "@/lib/billing";
 import type { PurchaseResult } from "@/lib/billing-types";
 import { account } from "@/lib/account";
+import { LegalLinks } from "@/lib/links";
 import { store } from "@/lib/store";
 import { colors, space } from "@/lib/theme";
 
@@ -95,6 +96,7 @@ export default function Unlock() {
         </>
       )}
       {note && <Text style={styles.note}>{note}</Text>}
+      <LegalLinks />
     </ScrollView>
   );
 }

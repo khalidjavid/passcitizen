@@ -62,10 +62,23 @@ Done in this codebase:
       Delete my account removes the sign-in and all server data (`/api/account/delete`). Sign-in is by
       emailed one-time code, so there are no passwords, and no social logins (which would make
       Sign in with Apple compulsory).
+- [x] **App icon, Android adaptive + themed icons, splash screen, favicons**, all drawn by
+      `apps/mobile/scripts/make-icons.mjs` (edit there and re-run; never edit the PNGs by hand).
+- [x] **Apple privacy manifest** (`ios.privacyManifests` in `app.json`): no tracking, collected data
+      types, and the required-reason APIs React Native uses.
+- [x] **Privacy policy, terms, and account-deletion page** on the website (`/privacy`, `/terms`,
+      `/delete-account`), linked from Settings and the unlock screen.
+- [x] **Store kit** in `store/`: listing text (limits checked), privacy-label and Data-safety answers,
+      reviewer notes, age-rating answers, Play icon and feature graphic.
+- [x] **Build profiles** in `apps/mobile/eas.json` (development, preview, production).
 
 Still to do before submitting:
-- [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain.
-- [ ] App icon and splash screen artwork.
+- [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain (reverse
+      order, e.g. `uk.co.yourcompany.passcitizen`). It can't be changed after the first upload.
+- [ ] Replace `passcitizen.app` in `apps/mobile/eas.json` with your real website address.
+- [ ] Fill in `NEXT_PUBLIC_COMPANY_NAME`, `_COMPANY_ADDRESS` and `_CONTACT_EMAIL` (shown in the legal
+      pages), and have the privacy policy and terms reviewed. They are careful drafts, not legal advice.
+- [ ] Screenshots from a real build (sizes and suggested set in `store/README.md`).
 - [ ] Payments go live (each step turns demo mode off for that platform):
       - Website: Stripe account, then `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `ENTITLEMENT_SECRET`
         in `apps/web/.env.local`; Stripe webhook pointed at `/api/stripe-webhook`.
@@ -85,10 +98,8 @@ Still to do before submitting:
 - [ ] Phone purchases on the web: add a RevenueCat webhook that writes to the `purchases` table, so a
       purchase made on an iPhone also unlocks the website. (Phone ↔ phone already works through
       RevenueCat once signed in; website → phones works through `/api/account/claim`.)
-- [ ] Privacy policy that names the AI provider; App Store privacy label and Play Data Safety form
-      that match `AI_ALLOWED_FIELDS`.
-- [ ] Age-rating questionnaires answered honestly (they ask about AI/chat features).
-- [ ] Reviewer notes explaining the AI tutor. Sign-in is optional, so reviewers need no demo account.
+- [ ] Enter the answers from `store/privacy-answers.md`, `store/age-rating.md` and
+      `store/review-notes.md` in App Store Connect and Play Console.
 - [ ] Check every item against the live guidelines on the day of submission. They change.
 
 Accounts to open now (they take time):

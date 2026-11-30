@@ -15,7 +15,8 @@ export default function Home() {
         {LANGUAGES.length} languages. Available on iPhone, Android and the web.
       </p>
       <p style={{ color: "#566074", fontSize: "0.85rem", margin: 0 }}>
-        Independent study app. Not affiliated with the Home Office.
+        Independent study app. Not affiliated with the Home Office. <a href="/privacy" style={{ color: "#17407a" }}>Privacy</a> ·{" "}
+        <a href="/terms" style={{ color: "#17407a" }}>Terms</a>
       </p>
     </main>
   );

@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-nat
 import { AI_CONSENT_VERSION, AI_DISCLOSURE, LANGUAGES, mayUseLiveAi, type AiConsent } from "@passcitizen/core";
 import { router, useFocusEffect } from "expo-router";
 import { account, type AccountUser } from "@/lib/account";
+import { LegalLinks } from "@/lib/links";
 import { store } from "@/lib/store";
 import { colors, space } from "@/lib/theme";
 
@@ -92,6 +93,7 @@ export default function Settings() {
         )}
         {deleted && <Text style={styles.small}>Deleted.</Text>}
       </View>
+      <LegalLinks />
     </ScrollView>
   );
 }
