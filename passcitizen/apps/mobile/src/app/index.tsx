@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { dueQuestions, emptyProgress, getLanguage, getPack, readiness, type Progress } from "@passcitizen/core";
+import { dueQuestions, emptyProgress, getLanguage, getPack, hasFullAccess, practiceBank, readiness, type Access, type Progress } from "@passcitizen/core";
 import { store } from "@/lib/store";
 import { colors, space } from "@/lib/theme";
 
@@ -11,16 +11,19 @@ export default function Home() {
   const pack = getPack(PACK_ID)!;
   const [progress, setProgress] = useState<Progress>(emptyProgress());
   const [lang, setLang] = useState("en");
+  const [access, setAccess] = useState<Access | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       store.loadProgress(PACK_ID).then(setProgress);
       store.loadLanguage().then(setLang);
+      store.loadAccess(PACK_ID).then(setAccess);
     }, []),
   );
 
   const r = readiness(pack.questions, progress, pack.meta.mock);
-  const due = dueQuestions(pack.questions, progress, Date.now()).length;
+  const unlocked = hasFullAccess(access, PACK_ID);
+  const due = dueQuestions(practiceBank(pack, unlocked), progress, Date.now()).length;
 
   return (
     <ScrollView contentContainerStyle={styles.page}>
@@ -47,6 +50,12 @@ export default function Home() {
       <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.push("/mock")} accessibilityRole="button">
         <Text style={[styles.btnText, styles.ghostText]}>Take a mock test</Text>
       </Pressable>
+      {!unlocked && (
+        <Pressable style={styles.unlock} onPress={() => router.push("/unlock")} accessibilityRole="button">
+          <Text style={styles.unlockTitle}>Unlock all {pack.questions.length} questions · {pack.meta.price.label}</Text>
+          <Text style={styles.small}>Free: {practiceBank(pack, false).length} questions and one mock test. One payment, no subscription.</Text>
+        </Pressable>
+      )}
       <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.push("/settings")} accessibilityRole="button">
         <Text style={[styles.btnText, styles.ghostText]}>Language and settings</Text>
       </Pressable>
@@ -71,4 +80,6 @@ const styles = StyleSheet.create({
   btnText: { color: "#fff", fontWeight: "700", fontSize: 16 },
   ghost: { backgroundColor: "transparent", borderWidth: 2, borderColor: colors.accent },
   ghostText: { color: colors.accent },
+  unlock: { borderRadius: 12, padding: space.lg, gap: 4, backgroundColor: colors.accentSoft },
+  unlockTitle: { color: colors.accent, fontWeight: "800", fontSize: 16 },
 });

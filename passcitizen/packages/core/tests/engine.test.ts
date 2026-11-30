@@ -9,6 +9,7 @@ import { validatePack } from "../src/validate.ts";
 import { mayUseLiveAi, needsConsentPrompt, AI_CONSENT_VERSION } from "../src/ai-consent.ts";
 import { demoExplanation } from "../src/demo-tutor.ts";
 import { LANGUAGES } from "../src/languages.ts";
+import { FREE_MOCKS, hasFullAccess, mayTakeMock, practiceBank, storeProductId } from "../src/access.ts";
 
 const meta: PackMeta = JSON.parse(readFileSync(new URL("../packs/uk-life/pack.json", import.meta.url), "utf8"));
 const bank: Question[] = JSON.parse(readFileSync(new URL("../packs/uk-life/questions.json", import.meta.url), "utf8"));
@@ -104,4 +105,24 @@ test("demo tutor: every app language has a phrase and the right answer is named"
     for (const a of q.answer) assert.ok(text.includes(q.options[a]), `${l.code} names the answer`);
     if (l.code !== "en") assert.ok(!text.startsWith("The correct answer"), `${l.code} has its own phrase`);
   }
+});
+
+test("access: free tier is a slice of every topic, full unlocks all", () => {
+  const pack = { meta, questions: bank };
+  const free = practiceBank(pack, false);
+  assert.ok(free.length > 0 && free.length < bank.length);
+  for (const t of meta.topics) assert.ok(free.some((q) => q.topic === t.id), `free tier covers ${t.id}`);
+  assert.ok(free.length >= meta.mock.questions, "free tier is big enough for the free mock");
+  assert.equal(practiceBank(pack, true).length, bank.length);
+
+  const p = emptyProgress();
+  assert.equal(mayTakeMock(p, false), true);
+  for (let n = 0; n < FREE_MOCKS; n++) p.mocks.push({ at: n, score: 0, total: 24 });
+  assert.equal(mayTakeMock(p, false), false);
+  assert.equal(mayTakeMock(p, true), true);
+
+  assert.equal(hasFullAccess(null, "uk-life"), false);
+  assert.equal(hasFullAccess({ packId: "uk-life", source: "demo", at: 1 }, "uk-life"), true);
+  assert.equal(hasFullAccess({ packId: "other", source: "demo", at: 1 }, "uk-life"), false);
+  assert.match(storeProductId("uk-life"), /^[a-z0-9_.]+$/, "store product ids allow only a-z 0-9 _ .");
 });

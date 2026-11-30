@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import {
-  buildMock, emptyProgress, getPack, isCorrect, isMulti, optionOrder, rng, updateQuestion,
+  buildMock, emptyProgress, getPack, hasFullAccess, isCorrect, isMulti, mayTakeMock, optionOrder, practiceBank, rng, updateQuestion,
   type Progress, type Question,
 } from "@passcitizen/core";
 import { store } from "@/lib/store";
@@ -22,7 +22,9 @@ export default function Mock() {
   const format = pack.meta.mock;
   const [phase, setPhase] = useState<Phase>("intro");
   const [seed, setSeed] = useState(() => Date.now());
-  const questions = useMemo(() => buildMock(pack.questions, format.questions, rng(seed)), [pack, format, seed]);
+  const [unlocked, setUnlocked] = useState(false);
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const questions = useMemo(() => buildMock(practiceBank(pack, unlocked), format.questions, rng(seed)), [pack, format, seed, unlocked]);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
   const [endsAt, setEndsAt] = useState(0);
@@ -30,6 +32,14 @@ export default function Mock() {
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [score, setScore] = useState(0);
   const finished = useRef(false);
+
+  useEffect(() => {
+    Promise.all([store.loadAccess(PACK_ID), store.loadProgress(PACK_ID)]).then(([a, p]) => {
+      const full = hasFullAccess(a, PACK_ID);
+      setUnlocked(full);
+      setAllowed(mayTakeMock(p, full));
+    });
+  }, []);
 
   // Countdown. Time running out submits the test, as in the real exam.
   useEffect(() => {
@@ -62,7 +72,24 @@ export default function Mock() {
     for (const q of questions) qs[q.id] = updateQuestion(qs[q.id], isCorrect(q, answers[q.id] ?? []), at);
     await store.saveProgress(PACK_ID, { questions: qs, mocks: [...prev.mocks, { at, score: correct, total: questions.length }] });
     setScore(correct);
+    setAllowed(unlocked);
     setPhase("results");
+  }
+
+  if (phase === "intro" && allowed === null) return null;
+  if (phase === "intro" && !allowed) {
+    return (
+      <ScrollView contentContainerStyle={styles.page}>
+        <Text style={styles.h1}>Mock test</Text>
+        <Text style={styles.muted}>You've used your free mock test. Unlock full access for unlimited mock tests drawn from every question.</Text>
+        <Pressable style={styles.btn} onPress={() => router.push("/unlock")} accessibilityRole="button">
+          <Text style={styles.btnText}>See full access</Text>
+        </Pressable>
+        <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.back()} accessibilityRole="button">
+          <Text style={[styles.btnText, { color: colors.accent }]}>Back</Text>
+        </Pressable>
+      </ScrollView>
+    );
   }
 
   if (phase === "intro") {
@@ -102,9 +129,15 @@ export default function Mock() {
             <Text style={styles.muted}>{q.explain}</Text>
           </View>
         ))}
-        <Pressable style={styles.btn} onPress={start} accessibilityRole="button">
-          <Text style={styles.btnText}>Take another mock</Text>
-        </Pressable>
+        {allowed ? (
+          <Pressable style={styles.btn} onPress={start} accessibilityRole="button">
+            <Text style={styles.btnText}>Take another mock</Text>
+          </Pressable>
+        ) : (
+          <Pressable style={styles.btn} onPress={() => router.push("/unlock")} accessibilityRole="button">
+            <Text style={styles.btnText}>Unlock unlimited mock tests</Text>
+          </Pressable>
+        )}
         <Pressable style={[styles.btn, styles.ghost]} onPress={() => router.back()} accessibilityRole="button">
           <Text style={[styles.btnText, styles.ghostText]}>Back to home</Text>
         </Pressable>

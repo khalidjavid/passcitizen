@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
-  AI_CONSENT_VERSION, AI_DISCLOSURE, DEMO_LABEL, emptyProgress, getLanguage, getPack, isCorrect, isMulti, mayUseLiveAi,
-  needsConsentPrompt, optionOrder, rng, shuffle, updateQuestion, type AiConsent, type Progress,
+  AI_CONSENT_VERSION, AI_DISCLOSURE, DEMO_LABEL, emptyProgress, getLanguage, getPack, hasFullAccess, isCorrect, isMulti, mayUseLiveAi,
+  needsConsentPrompt, optionOrder, practiceBank, rng, shuffle, updateQuestion, type AiConsent, type Progress,
 } from "@passcitizen/core";
+import { router } from "expo-router";
 import { store } from "@/lib/store";
 import { askTutor as callTutor, reportAnswer, type TutorAnswer } from "@/lib/tutor";
 import { colors, space } from "@/lib/theme";
@@ -13,7 +14,8 @@ const RTL_START = /^[^A-Za-z0-9]*[֐-ࣿ]/;
 
 export default function Practice() {
   const pack = getPack(PACK_ID)!;
-  const queue = useMemo(() => shuffle(pack.questions, rng(Date.now())), [pack]);
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
+  const queue = useMemo(() => shuffle(practiceBank(pack, unlocked === true), rng(Date.now())), [pack, unlocked]);
   const [i, setI] = useState(0);
   const [chosen, setChosen] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
@@ -30,6 +32,7 @@ export default function Practice() {
     store.loadProgress(PACK_ID).then(setProgress);
     store.loadConsent().then(setConsent);
     store.loadLanguage().then(setLang);
+    store.loadAccess(PACK_ID).then((a) => setUnlocked(hasFullAccess(a, PACK_ID)));
   }, []);
 
   const q = queue[i % queue.length];
@@ -99,10 +102,15 @@ export default function Practice() {
     else setTutorNote(AI_DISCLOSURE.declinedNote);
   }
 
+  if (unlocked === null) return null;
+
   return (
     <ScrollView contentContainerStyle={styles.page}>
+      {!unlocked && (i + 1) % queue.length === 0 && checked && (
+        <Text style={styles.small}>That was the last free question. The free set now starts again. <Text style={styles.link} onPress={() => router.push("/unlock")}>Unlock all {pack.questions.length}</Text></Text>
+      )}
       <Text style={styles.meta}>
-        {pack.meta.topics.find((t) => t.id === q.topic)?.name} · question {i + 1}
+        {pack.meta.topics.find((t) => t.id === q.topic)?.name} · question {i + 1}{unlocked ? "" : ` · free set (${queue.length} of ${pack.questions.length})`}
       </Text>
       <Text style={styles.q}>{q.q}</Text>
       {multi && <Text style={styles.hint}>Choose two answers.</Text>}

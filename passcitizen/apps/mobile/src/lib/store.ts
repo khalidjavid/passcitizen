@@ -1,12 +1,14 @@
 // On-device storage for progress, language and AI consent. Same code on iOS,
 // Android and web (AsyncStorage falls back to localStorage on web).
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { emptyProgress, type AiConsent, type Progress } from "@passcitizen/core";
+import { emptyProgress, type Access, type AiConsent, type Progress } from "@passcitizen/core";
 
 const KEYS = {
   progress: (packId: string) => `pc.progress.${packId}`,
   language: "pc.language",
   consent: "pc.aiConsent",
+  /** Purchase record. Kept by "Delete my data": it is a receipt, not learning data, and deleting it would lose what was paid for. */
+  access: (packId: string) => `pcp.access.${packId}`,
 };
 
 async function readJson<T>(key: string, fallback: T): Promise<T> {
@@ -33,6 +35,8 @@ export const store = {
   saveLanguage: (code: string) => writeJson(KEYS.language, code),
   loadConsent: () => readJson<AiConsent | null>(KEYS.consent, null),
   saveConsent: (c: AiConsent) => writeJson(KEYS.consent, c),
+  loadAccess: (packId: string) => readJson<Access | null>(KEYS.access(packId), null),
+  saveAccess: (a: Access) => writeJson(KEYS.access(a.packId), a),
   /** "Delete my data": required by both app stores when the app stores user data. */
   deleteAll: async () => {
     const keys = await AsyncStorage.getAllKeys();

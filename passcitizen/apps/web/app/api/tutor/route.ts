@@ -13,6 +13,7 @@
 // Rate limit and daily cap are in memory, so they are per server instance. Before launch
 // swap them for Upstash (shared across instances). See ARCHITECTURE.md.
 import Anthropic from "@anthropic-ai/sdk";
+import { json, preflight } from "../../../lib/http.ts";
 import { AI_ALLOWED_FIELDS, demoExplanation, getLanguage, getPack, isCorrect, LANGUAGES, type Question } from "@passcitizen/core";
 
 const MAX_BODY_BYTES = 4_000;
@@ -80,24 +81,7 @@ function clientKey(request: Request): string {
   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
 }
 
-// ---- CORS: the web build of the app may run on another origin ----
-function corsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get("origin");
-  const allowed = (process.env.TUTOR_ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  const devOk = process.env.NODE_ENV !== "production" && origin !== null && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-  if (origin && (allowed.includes(origin) || devOk)) {
-    return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", Vary: "Origin" };
-  }
-  return {};
-}
-
-function json(request: Request, body: unknown, status = 200): Response {
-  return Response.json(body, { status, headers: corsHeaders(request) });
-}
-
-export function OPTIONS(request: Request): Response {
-  return new Response(null, { status: 204, headers: corsHeaders(request) });
-}
+export const OPTIONS = preflight;
 
 // ---- the AI call ----
 let client: Anthropic | null = null;

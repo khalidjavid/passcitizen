@@ -9,6 +9,7 @@ export * from "./languages.ts";
 export * from "./validate.ts";
 export * from "./ai-consent.ts";
 export * from "./demo-tutor.ts";
+export * from "./access.ts";
 
 export type Pack = { meta: PackMeta; questions: Question[] };
 

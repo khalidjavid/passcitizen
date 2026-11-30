@@ -9,7 +9,7 @@ passcitizen/
 ├─ apps/mobile        The app. Expo (React Native) + Expo Router.
 │                     Builds the iOS app, the Android app AND the web app from the same screens.
 └─ apps/web           Next.js on Vercel: marketing website (good for Google) + the API server
-                      that all three platforms call (/api/tutor now; payments and accounts next).
+                      that all three platforms call (/api/tutor, /api/checkout; accounts next).
 ```
 
 ## Commands (run from the `passcitizen` folder)
@@ -56,11 +56,19 @@ Done in this codebase:
 - [x] **Every AI answer is labelled** "AI-generated. May contain mistakes." with a **Report** button
       (`/api/report`; Google Play's AI-content policy expects in-app reporting).
 
+- [x] **In-app purchases use Apple / Google billing** through RevenueCat (`apps/mobile/src/lib/billing.native.ts`);
+      Stripe is used only in the web build (`billing.ts`). The unlock screen has **Restore purchases**.
+
 Still to do before submitting:
 - [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain.
 - [ ] App icon and splash screen artwork.
-- [ ] In-app purchases through **RevenueCat** (Apple and Google require their own billing for digital
-      content; Stripe only on the website). Then a **Restore purchases** button.
+- [ ] Payments go live (each step turns demo mode off for that platform):
+      - Website: Stripe account, then `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `ENTITLEMENT_SECRET`
+        in `apps/web/.env.local`; Stripe webhook pointed at `/api/stripe-webhook`.
+      - Phones: a one-time (non-consumable) product with id `uk_life_full` in App Store Connect and Google
+        Play; in RevenueCat attach it to entitlement `uk-life-full`; put the public SDK keys in
+        `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`. Real purchases need a
+        development build (`eas build`), not Expo Go.
 - [ ] Accounts (Supabase Auth). Once accounts exist, account deletion must also delete server data.
 - [ ] Privacy policy that names the AI provider; App Store privacy label and Play Data Safety form
       that match `AI_ALLOWED_FIELDS`.
@@ -88,6 +96,16 @@ Current:
 - The tutor uses Claude (`claude-opus-5-5`, low effort) with Anthropic's server-side fallback turned on,
   so a declined answer is retried on a fallback model before we show the built-in explanation.
 - Every question pack is checked automatically (`validatePack`) so broken content can't ship.
+
+- **Payments.** Free tier = every 4th question (30 of 118, all topics) and one mock test; a one-off
+  £9.99 purchase unlocks everything (`packages/core/src/access.ts`). Website card payments happen on
+  Stripe Checkout, so card details never touch our server. After payment the app asks
+  `/api/checkout/verify`, which checks with Stripe itself (editing the URL can't fake a purchase) and
+  returns an HMAC-signed receipt. The Stripe return link only goes to trusted origins (no open redirect).
+  `/api/stripe-webhook` accepts only events with a valid Stripe signature.
+  **Demo mode:** with no Stripe / RevenueCat keys, "Unlock" unlocks without charging and says so.
+  Set the keys before launch, or everyone gets full access for free.
+  The purchase record survives "Delete my data" (it is a receipt, not learning data).
 
 Planned with the backend step:
 - Supabase Postgres with row-level security; all queries through a query builder (no SQL strings),

@@ -1,6 +1,6 @@
 // Client for our own server. The app never talks to the AI provider directly.
 // Set EXPO_PUBLIC_API_URL to the deployed website (e.g. https://passcitizen.app) for real builds.
-const API = (process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const API = (process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export type TutorAnswer = {
   questionId: string;
