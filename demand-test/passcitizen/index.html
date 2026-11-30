@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PassCitizen – Life in the UK test prep in your language</title>
-<meta name="description" content="Practise the Life in the UK test with an AI tutor that explains every answer in Urdu, Hindi, Bengali, Arabic and 7 more languages.">
+<title>PassCitizen – Life in the UK test practice, explained in your language</title>
+<meta name="description" content="Practise the Life in the UK test in English and understand every answer in Urdu, Hindi, Bengali, Arabic and 7 more languages. Timed 24-question mock tests. £9.99 one-off.">
+<meta name="theme-color" content="#0f2d57">
+<link rel="icon" href="../assets/pc-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/passcitizen.css">
 <script>window.PAGE_TEXT = {
   payNote: "We open in January 2027. Join the list and you'll get the £9.99 launch price when we open. You won't pay anything today.",
   freeNote: "We'll email you 20 free practice questions when we open in January 2027.",
@@ -16,55 +19,149 @@
 </head>
 <body class="passcitizen" data-page="passcitizen">
 
-<header class="top"><div class="wrap">
-  <a class="brand" href="#"><i></i>PassCitizen</a>
-  <button class="link" data-open="free">Get free questions</button>
+<header class="pc-header"><div class="wrap">
+  <a class="pc-brand" href="#"><img src="../assets/pc-icon.png" alt="" width="32" height="32">PassCitizen</a>
+  <button class="btn amber" data-open="free">Get free questions</button>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <div class="copy">
-    <span class="kicker">Life in the UK test · 2027 practice</span>
-    <h1>The test is in English. Your tutor speaks your language.</h1>
-    <p class="lede">Practise the real 24-question format. Every time you get one wrong, an AI tutor explains it in Urdu, Hindi, Bengali, Arabic, Malayalam or 6 other languages.</p>
+<section class="pc-hero" aria-labelledby="hero-title"><div class="wrap">
+  <div>
+    <span class="pc-pill"><i></i>Life in the UK test · opening January 2027</span>
+    <h1 id="hero-title">The test is in English. <em>Your tutor speaks your language.</em></h1>
+    <p class="lede">Practise the real 24-question format in English. Every time you get one wrong, PassCitizen explains it in Urdu, Hindi, Bengali, Punjabi, Arabic or 6 more languages.</p>
     <div class="ctas">
-      <button class="btn" data-open="pay">Get PassCitizen – £9.99</button>
-      <button class="btn ghost" data-open="free">Try 20 free questions</button>
+      <button class="btn amber" data-open="pay">Get PassCitizen – £9.99</button>
+      <button class="btn glass" data-open="free">Try 20 free questions</button>
     </div>
-    <p class="fineprint">One-off price. No weekly charges. Opening January 2027.</p>
+    <ul class="pc-trust">
+      <li>One-off price, no subscription</li>
+      <li>Nothing to pay today</li>
+      <li>iPhone, Android and web</li>
+    </ul>
   </div>
-  <div class="phone" aria-label="Example: a wrong answer explained in Urdu">
-    <div class="screen">
-      <div class="bar"><span>Mock test · 7 / 24</span><span>31:40</span></div>
-      <p class="q">Which Roman emperor led the successful invasion of Britain in AD 43?</p>
-      <div class="opt wrong">Julius Caesar</div>
-      <div class="opt right">Claudius</div>
-      <div class="opt">Hadrian</div>
-      <div class="tutor" dir="rtl" lang="ur"><b dir="ltr">Explained in Urdu</b>صحیح جواب "Claudius" ہے۔ جولیس سیزر نے 55 قبل مسیح میں حملہ کیا مگر کامیاب نہیں ہوا۔ 43 عیسوی میں شہنشاہ کلاڈیئس کی فوج نے برطانیہ فتح کیا۔</div>
+
+  <div class="pc-try" data-try aria-label="Try a practice question">
+    <div class="pc-try-top"><span><b>Try it</b> · Question 7 of 24</span><span class="pc-timer" data-timer aria-hidden="true">44:41</span></div>
+    <h3>Which Roman emperor led the successful invasion of Britain in AD 43?</h3>
+    <div class="pc-opts" role="group" aria-label="Answers">
+      <button type="button" class="pc-opt">Julius Caesar</button>
+      <button type="button" class="pc-opt">Claudius</button>
+      <button type="button" class="pc-opt">Hadrian</button>
+      <button type="button" class="pc-opt">Constantine</button>
+    </div>
+    <p class="pc-hint" data-hint>Pick an answer to see how PassCitizen explains it in your language.</p>
+    <div data-result hidden aria-live="polite">
+      <p class="pc-verdict" data-verdict></p>
+      <div class="pc-chips" role="group" aria-label="Explanation language">
+        <button type="button" class="pc-chip" data-lang="en">English</button>
+        <button type="button" class="pc-chip" data-lang="ur" lang="ur">اردو</button>
+        <button type="button" class="pc-chip" data-lang="hi" lang="hi">हिन्दी</button>
+        <button type="button" class="pc-chip" data-lang="bn" lang="bn">বাংলা</button>
+        <button type="button" class="pc-chip" data-lang="ar" lang="ar">العربية</button>
+        <button type="button" class="pc-chip" data-lang="ro" lang="ro">Română</button>
+      </div>
+      <div class="pc-explain" data-explain>&nbsp;<small dir="ltr">Example explanation · 11 languages in the app</small></div>
+      <div class="pc-after">
+        <button class="btn amber" data-open="pay">Get PassCitizen – £9.99</button>
+        <button class="btn navy" data-open="free">20 free questions</button>
+      </div>
     </div>
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
-  <h2>Why people fail, and how PassCitizen fixes it</h2>
-  <div class="grid">
-    <div class="card"><span class="stat">1 in 4</span><h3>tests are failed</h3><p>Around a quarter of Life in the UK tests end in a fail, and each new attempt costs another £50.</p></div>
-    <div class="card"><span class="stat">EN</span><h3>The test is English-only</h3><p>Reading a question is one thing. Understanding why an answer is right is easier in the language you think in.</p></div>
-    <div class="card"><span class="stat">24</span><h3>Real exam format</h3><p>Timed 45-minute mocks with 24 questions and the real pass mark, so test day feels familiar.</p></div>
+<div class="pc-marquee" aria-label="Explanations in 11 languages">
+  <div class="pc-track">
+    <div style="display:flex;gap:42px"><span>English</span><span lang="ur">اردو</span><span lang="hi">हिन्दी</span><span lang="bn">বাংলা</span><span lang="pa">ਪੰਜਾਬੀ</span><span lang="ar">العربية</span><span lang="ml">മലയാളം</span><span lang="ne">नेपाली</span><span>Tagalog</span><span lang="ro">Română</span><span lang="yue">廣東話</span></div>
+    <div class="dup" style="display:flex;gap:42px" aria-hidden="true"><span>English</span><span>اردو</span><span>हिन्दी</span><span>বাংলা</span><span>ਪੰਜਾਬੀ</span><span>العربية</span><span>മലയാളം</span><span>नेपाली</span><span>Tagalog</span><span>Română</span><span>廣東話</span></div>
+  </div>
+</div>
+
+<section class="pc-section tint"><div class="wrap">
+  <div class="pc-head pc-reveal">
+    <span class="pc-eyebrow">How it works</span>
+    <h2>Practise in English. Understand in your language.</h2>
+    <p>The real test is only in English, so that's how you practise. The explanations are where your own language helps.</p>
+  </div>
+  <div class="pc-steps pc-reveal">
+    <div class="pc-step"><h3>Answer in English</h3><p>Questions look and feel like the real test, chapter by chapter or as a timed 45-minute mock.</p></div>
+    <div class="pc-step"><h3>See why, in your language</h3><p>Read why the answer is right, with the English key words kept in so you spot them on the day.</p></div>
+    <div class="pc-step"><h3>Book when you're ready</h3><p>A readiness score tells you when you're scoring safely above the pass mark.</p></div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>What you get</h2>
-  <div class="grid">
-    <div class="card"><h3>Hundreds of practice questions</h3><p>Original questions written from the official handbook, covering every chapter.</p></div>
-    <div class="card"><h3>A tutor in 11 languages</h3><p>English, Urdu, Hindi, Bengali, Punjabi, Arabic, Malayalam, Nepali, Tagalog, Romanian and Cantonese.</p></div>
-    <div class="card"><h3>Smart review</h3><p>Questions you get wrong come back at the right time until you know them.</p></div>
-    <div class="card"><h3>A "ready to book" score</h3><p>We tell you when you're consistently scoring well above the pass mark.</p></div>
-    <div class="card"><h3>Explained, not just translated</h3><p>A translation shows you the question in your language. PassCitizen explains why the answer is right, and keeps the English words you'll see on test day.</p></div>
+<section class="pc-section navy"><div class="wrap">
+  <div class="pc-head pc-reveal">
+    <span class="pc-eyebrow">Why PassCitizen</span>
+    <h2>Explained, not just translated</h2>
+    <p>Translating a question tells you what it says. PassCitizen helps you understand the answer, and remember it in English.</p>
   </div>
-  <div class="price">
-    <div><h2>Pass pack</h2><p>Everything included, one payment, use it until you pass.</p></div>
-    <div><div class="amount">£9.99</div><button class="btn" data-open="pay">Get PassCitizen</button></div>
+  <div class="pc-compare pc-reveal">
+    <div class="pc-col them"><h3>A translated question app</h3><ul>
+      <li>Shows the question in another language</li>
+      <li>You learn the facts in a language the test doesn't use</li>
+      <li>Says right or wrong, but rarely why</li>
+    </ul></div>
+    <div class="pc-col us"><h3>PassCitizen</h3><ul>
+      <li>Questions stay in English, exactly like the test</li>
+      <li>Explains why the right answer is right, in your language</li>
+      <li>Keeps the English key words, so you spot them on the day</li>
+      <li>Brings back what you got wrong until you know it</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="pc-section tint"><div class="wrap">
+  <div class="pc-head pc-reveal">
+    <span class="pc-eyebrow">The test at a glance</span>
+    <h2>Every attempt costs £50. Go in ready.</h2>
+  </div>
+  <div class="pc-facts pc-reveal">
+    <div class="pc-fact"><b>24</b><span>Questions</span><small>multiple choice</small></div>
+    <div class="pc-fact"><b>45 min</b><span>Time allowed</span><small>for the whole test</small></div>
+    <div class="pc-fact"><b>18 / 24</b><span>Pass mark</span><small>75% correct</small></div>
+    <div class="pc-fact"><b>£50</b><span>Cost per attempt</span><small>paid when you book</small></div>
+  </div>
+</div></section>
+
+<section class="pc-section"><div class="wrap">
+  <div class="pc-head pc-reveal">
+    <span class="pc-eyebrow">Price</span>
+    <h2>Less than a quarter of one retake</h2>
+  </div>
+  <div class="pc-pricing pc-reveal">
+    <div class="pc-plan">
+      <h3>Free sample</h3>
+      <div class="pc-amount">£0</div>
+      <ul><li>20 practice questions by email</li><li>Explanations in your language</li></ul>
+      <button class="btn navy" data-open="free">Get 20 free questions</button>
+    </div>
+    <div class="pc-plan best">
+      <span class="pc-tag">Launch price</span>
+      <h3>Pass pack</h3>
+      <div class="pc-amount">£9.99 <small>one-off</small></div>
+      <ul><li>Every practice question, all chapters</li><li>Unlimited timed mock tests</li><li>Smart review and readiness score</li><li>No subscription, no ads</li></ul>
+      <button class="btn amber" data-open="pay">Get PassCitizen</button>
+    </div>
+  </div>
+  <p class="pc-open pc-reveal">PassCitizen opens in January 2027. Join the list today and pay nothing now.</p>
+</div></section>
+
+<section class="pc-section tint"><div class="wrap">
+  <div class="pc-head pc-reveal"><span class="pc-eyebrow">Questions</span><h2>Good to know</h2></div>
+  <div class="pc-faq pc-reveal">
+    <details open><summary>Can I take the Life in the UK test in my own language?</summary><p>No. The test is in English (people in Wales or Scotland can ask about Welsh or Scottish Gaelic). PassCitizen keeps the questions in English, like the real test, and explains the answers in your language.</p></details>
+    <details><summary>Are these the real test questions?</summary><p>No. Nobody can legally offer the real questions. Our questions are original and written from the official handbook, so they cover the same facts in the same format.</p></details>
+    <details><summary>Do I pay anything today?</summary><p>No. PassCitizen opens in January 2027. Join the list and we'll email you when it opens, with the £9.99 launch price.</p></details>
+    <details><summary>Is this an official Home Office app?</summary><p>No. PassCitizen is an independent study app, not affiliated with or endorsed by the Home Office or the official test provider.</p></details>
+  </div>
+</div></section>
+
+<section class="pc-section navy pc-cta"><div class="wrap pc-reveal">
+  <h2>Pass the Life in the UK test, understanding every answer</h2>
+  <p>Join the list for the £9.99 launch price. Nothing to pay today.</p>
+  <div class="ctas">
+    <button class="btn amber" data-open="pay">Get PassCitizen – £9.99</button>
+    <button class="btn glass" data-open="free">Try 20 free questions</button>
   </div>
 </div></section>
 
@@ -108,5 +205,6 @@
 
 <script src="../config.js"></script>
 <script src="../assets/track.js"></script>
+<script src="../assets/passcitizen.js"></script>
 </body>
 </html>
