@@ -112,6 +112,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="ad"><span class="tag">hook3</span><span class="head">Got a question wrong? See why, in your own language.</span><span>PassCitizen turns every mistake into a short explanation you understand. Get 20 free practice questions.</span><span class="tag">Headline: 20 free practice questions</span></div>
   </div>
   <p class="note">Meta rule: never ask about or imply someone's nationality or immigration status ("Are you an immigrant?"). Target by language and keep the copy about the test.</p>
+  <p class="note"><strong>Competition (checked 30 Nov 2026):</strong> many Life in the UK apps are free to start, and one ("Life In The UK Multi Language") translates into Urdu, Hindi and 50+ languages. None we found explains answers with an AI tutor. So this test must answer one question: <em>will people pay £9.99 when free apps exist?</em> The page now says "Explained, not just translated", and the form asks what people use now. Both feed the extra checks under "How we pick the winner".</p>
+  <p class="note"><strong>Testing PassCitizen only?</strong> Run just this sheet (about £120). Skip sheets 2 and 3, and judge it on its own Go/Stop line below.</p>
 </section>
 
 <section class="sheet t">
@@ -165,6 +167,11 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     </tbody>
   </table></div>
   <p class="note">Why these lines: we assume roughly 1 in 5 "pay" sign-ups actually buy when we open. That's an estimate to check at launch, not a fact. If an idea passes the "Go" line, each paying customer costs us at most their first-year revenue. Also watch the sign-up rate: under 5% of landing page views usually means the message or price is wrong.</p>
+  <p><strong>Two extra checks for PassCitizen</strong> (because free apps exist):</p>
+  <ul>
+    <li><strong>Pay share:</strong> of all PassCitizen sign-ups, how many have <code>intent</code> = <code>pay</code>? If <strong>30% or more</strong> clicked the £9.99 button rather than "free questions", price isn't putting people off. Under 15% means most people only want something free: try a lower price (£4.99) in a second week before building more.</li>
+    <li><strong>Already using a free app:</strong> look at the <code>using_now</code> column. If people who answered "A free app or website" still clicked <code>pay</code>, that is the strongest sign we can win against free competitors. If none of them did, our edge is weaker than we think.</li>
+  </ul>
   <p><strong>Decision:</strong> build the idea with the lowest cost per "pay" sign-up relative to its "Go" line. If two pass, build the cheaper one first. If none pass, we change the message or price on the best one and run a second week before writing more code.</p>
 </section>
 
