@@ -20,6 +20,8 @@ export type Access = {
   at: number;
   /** Signed receipt from our server for website purchases (lets accounts claim it later). */
   token?: string;
+  /** Account id this website purchase has been linked to. */
+  claimedBy?: string;
 };
 
 export function hasFullAccess(access: Access | null | undefined, packId: string): boolean {

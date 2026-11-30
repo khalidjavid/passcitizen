@@ -30,7 +30,10 @@ export const billing: Billing = {
     }
   },
   async restore() {
-    return { status: "error", message: "Website purchases stay unlocked in this browser. Accounts (coming soon) will unlock them on every device." };
+    return { status: "error", message: "Website purchases stay unlocked in this browser. Sign in (Settings > Account) to unlock them on every device." };
+  },
+  async identify() {
+    // Website purchases are linked to the account by /api/account/claim instead.
   },
   async completeWebCheckout(sessionId): Promise<PurchaseResult> {
     try {

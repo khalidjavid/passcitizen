@@ -57,6 +57,15 @@ export const billing: Billing = {
       return { status: "error", message: "Couldn't reach the store. Try again." };
     }
   },
+  async identify(userId) {
+    if (!ready()) return;
+    try {
+      if (userId) await Purchases.logIn(userId);
+      else if (!(await Purchases.isAnonymous())) await Purchases.logOut();
+    } catch {
+      // Not fatal: purchases still work on this device.
+    }
+  },
   async completeWebCheckout() {
     return { status: "error", message: "Not used on phones." };
   },

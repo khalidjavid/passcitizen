@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { dueQuestions, emptyProgress, getLanguage, getPack, hasFullAccess, practiceBank, readiness, type Access, type Progress } from "@passcitizen/core";
+import { account } from "@/lib/account";
 import { store } from "@/lib/store";
 import { colors, space } from "@/lib/theme";
 
@@ -12,12 +13,21 @@ export default function Home() {
   const [progress, setProgress] = useState<Progress>(emptyProgress());
   const [lang, setLang] = useState("en");
   const [access, setAccess] = useState<Access | null>(null);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
   useFocusEffect(
     useCallback(() => {
-      store.loadProgress(PACK_ID).then(setProgress);
+      const load = () => {
+        store.loadProgress(PACK_ID).then(setProgress);
+        store.loadAccess(PACK_ID).then(setAccess);
+      };
+      load();
       store.loadLanguage().then(setLang);
-      store.loadAccess(PACK_ID).then(setAccess);
+      // Signed in: merge with the account in the background, then show the merged result.
+      account.current().then((u) => {
+        setSignedIn(!!u);
+        if (u && !account.demo) account.sync(PACK_ID).then((r) => "ok" in r && load());
+      });
     }, []),
   );
 
@@ -60,6 +70,12 @@ export default function Home() {
         <Text style={[styles.btnText, styles.ghostText]}>Language and settings</Text>
       </Pressable>
 
+      {signedIn === false && (
+        <Pressable onPress={() => router.push("/account")} accessibilityRole="button">
+          <Text style={styles.signin}>Sign in to save your progress across devices</Text>
+        </Pressable>
+      )}
+
       <Text style={styles.small}>
         Independent study app. Not affiliated with the Home Office. Questions are original and based on the official handbook.
       </Text>
@@ -80,6 +96,7 @@ const styles = StyleSheet.create({
   btnText: { color: "#fff", fontWeight: "700", fontSize: 16 },
   ghost: { backgroundColor: "transparent", borderWidth: 2, borderColor: colors.accent },
   ghostText: { color: colors.accent },
+  signin: { color: colors.accent, fontWeight: "700", fontSize: 15, textAlign: "center", textDecorationLine: "underline" },
   unlock: { borderRadius: 12, padding: space.lg, gap: 4, backgroundColor: colors.accentSoft },
   unlockTitle: { color: colors.accent, fontWeight: "800", fontSize: 16 },
 });

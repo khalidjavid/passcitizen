@@ -9,7 +9,7 @@ passcitizen/
 ├─ apps/mobile        The app. Expo (React Native) + Expo Router.
 │                     Builds the iOS app, the Android app AND the web app from the same screens.
 └─ apps/web           Next.js on Vercel: marketing website (good for Google) + the API server
-                      that all three platforms call (/api/tutor, /api/checkout; accounts next).
+                      that all three platforms call (/api/tutor, /api/checkout, /api/account).
 ```
 
 ## Commands (run from the `passcitizen` folder)
@@ -58,6 +58,10 @@ Done in this codebase:
 
 - [x] **In-app purchases use Apple / Google billing** through RevenueCat (`apps/mobile/src/lib/billing.native.ts`);
       Stripe is used only in the web build (`billing.ts`). The unlock screen has **Restore purchases**.
+- [x] **Accounts with in-app account deletion** (Apple 5.1.1(v), Google Play): Settings > Account >
+      Delete my account removes the sign-in and all server data (`/api/account/delete`). Sign-in is by
+      emailed one-time code, so there are no passwords, and no social logins (which would make
+      Sign in with Apple compulsory).
 
 Still to do before submitting:
 - [ ] Replace `com.yourcompany.passcitizen` in `app.json` with your real company domain.
@@ -69,11 +73,22 @@ Still to do before submitting:
         Play; in RevenueCat attach it to entitlement `uk-life-full`; put the public SDK keys in
         `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`. Real purchases need a
         development build (`eas build`), not Expo Go.
-- [ ] Accounts (Supabase Auth). Once accounts exist, account deletion must also delete server data.
+- [ ] Accounts go live (turns demo accounts off):
+      1. Create a Supabase project (free tier is fine to start). Choose an EU (London) region.
+      2. In the SQL editor, run `supabase/migrations/0001_accounts.sql`.
+      3. Authentication > Email templates > "Magic Link": include `{{ .Token }}` so the email shows the
+         6-digit code the app asks for. Set up custom SMTP (e.g. Resend) before launch; Supabase's
+         built-in mailer is only for testing and sends very few emails per hour.
+      4. Keys: `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in `apps/mobile/.env`;
+         `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (secret) in `apps/web/.env.local`.
+      5. Turn on Cloudflare Turnstile (Authentication > Attack protection) against sign-up spam.
+- [ ] Phone purchases on the web: add a RevenueCat webhook that writes to the `purchases` table, so a
+      purchase made on an iPhone also unlocks the website. (Phone ↔ phone already works through
+      RevenueCat once signed in; website → phones works through `/api/account/claim`.)
 - [ ] Privacy policy that names the AI provider; App Store privacy label and Play Data Safety form
       that match `AI_ALLOWED_FIELDS`.
 - [ ] Age-rating questionnaires answered honestly (they ask about AI/chat features).
-- [ ] Reviewer notes explaining the AI tutor, plus a demo account if login is added.
+- [ ] Reviewer notes explaining the AI tutor. Sign-in is optional, so reviewers need no demo account.
 - [ ] Check every item against the live guidelines on the day of submission. They change.
 
 Accounts to open now (they take time):
@@ -107,10 +122,18 @@ Current:
   Set the keys before launch, or everyone gets full access for free.
   The purchase record survives "Delete my data" (it is a receipt, not learning data).
 
-Planned with the backend step:
-- Supabase Postgres with row-level security; all queries through a query builder (no SQL strings),
-  which blocks SQL injection.
-- Per-user rate limits (Upstash) on the tutor, login and forms; Cloudflare Turnstile on sign-up.
+- **Accounts.** Supabase Auth with emailed one-time codes. The app holds only the public anon key;
+  row-level security (`supabase/migrations/0001_accounts.sql`) lets each learner read and write only
+  their own progress, and only read (never write) their own purchases. Purchases are recorded by our
+  server alone, after checking the signed receipt (`/api/account/claim`); one Stripe payment can be
+  linked to one account only. The service role key lives only on the server (`lib/supabase-admin.ts`).
+  All queries go through the Supabase query builder (no SQL strings), which blocks SQL injection.
+  Progress sync merges the two copies question by question (`packages/core/src/sync.ts`), so nothing
+  is lost when two devices were used offline; data read back is shape-checked before use.
+  **Demo mode:** with no Supabase keys, sign-in works on the device only (code 123456) and says so.
+
+Planned:
+- Per-user rate limits (Upstash) on the tutor and forms; Cloudflare Turnstile on sign-up.
 - Monthly AI spend cap; Stripe and RevenueCat webhooks accepted only with valid signatures.
 - Sentry error tracking and uptime monitoring.
 

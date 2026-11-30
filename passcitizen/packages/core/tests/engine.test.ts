@@ -9,6 +9,7 @@ import { validatePack } from "../src/validate.ts";
 import { mayUseLiveAi, needsConsentPrompt, AI_CONSENT_VERSION } from "../src/ai-consent.ts";
 import { demoExplanation } from "../src/demo-tutor.ts";
 import { LANGUAGES } from "../src/languages.ts";
+import { isProgress, looksLikeEmail, mergeProgress } from "../src/sync.ts";
 import { FREE_MOCKS, hasFullAccess, mayTakeMock, practiceBank, storeProductId } from "../src/access.ts";
 
 const meta: PackMeta = JSON.parse(readFileSync(new URL("../packs/uk-life/pack.json", import.meta.url), "utf8"));
@@ -125,4 +126,27 @@ test("access: free tier is a slice of every topic, full unlocks all", () => {
   assert.equal(hasFullAccess({ packId: "uk-life", source: "demo", at: 1 }, "uk-life"), true);
   assert.equal(hasFullAccess({ packId: "other", source: "demo", at: 1 }, "uk-life"), false);
   assert.match(storeProductId("uk-life"), /^[a-z0-9_.]+$/, "store product ids allow only a-z 0-9 _ .");
+});
+
+test("sync: merging progress from two devices keeps the fuller history and every mock", () => {
+  const a = emptyProgress();
+  const b = emptyProgress();
+  a.questions["uk-001"] = { box: 2, due: 10, seen: 3, correct: 2 };
+  b.questions["uk-001"] = { box: 0, due: 20, seen: 1, correct: 0 };
+  b.questions["uk-002"] = { box: 1, due: 5, seen: 1, correct: 1 };
+  a.mocks.push({ at: 1, score: 20, total: 24 });
+  b.mocks.push({ at: 1, score: 20, total: 24 }, { at: 2, score: 12, total: 24 });
+
+  const m = mergeProgress(a, b);
+  assert.deepEqual(m.questions["uk-001"], a.questions["uk-001"]);
+  assert.deepEqual(m.questions["uk-002"], b.questions["uk-002"]);
+  assert.equal(m.mocks.length, 2);
+  assert.deepEqual(mergeProgress(b, a), m, "order doesn't matter");
+  assert.deepEqual(mergeProgress(m, m), m, "merging again changes nothing");
+
+  assert.equal(isProgress(m), true);
+  assert.equal(isProgress({ questions: { x: { box: "1" } }, mocks: [] }), false);
+  assert.equal(isProgress(null), false);
+  assert.equal(looksLikeEmail("learner@example.com"), true);
+  assert.equal(looksLikeEmail("not an email"), false);
 });

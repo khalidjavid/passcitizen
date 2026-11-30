@@ -15,4 +15,6 @@ export type Billing = {
   restore(packId: string): Promise<PurchaseResult>;
   /** Web only: confirm a Stripe checkout after Stripe sends the buyer back. */
   completeWebCheckout(sessionId: string): Promise<PurchaseResult>;
+  /** Ties store purchases to the signed-in account (null = signed out), so they restore on any device. */
+  identify(userId: string | null): Promise<void>;
 };

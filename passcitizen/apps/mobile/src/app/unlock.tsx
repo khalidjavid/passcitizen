@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { DEMO_UNLOCK_NOTE, getPack, hasFullAccess, practiceBank, UNLOCK_BENEFITS, type Access } from "@passcitizen/core";
 import { billing } from "@/lib/billing";
 import type { PurchaseResult } from "@/lib/billing-types";
+import { account } from "@/lib/account";
 import { store } from "@/lib/store";
 import { colors, space } from "@/lib/theme";
 
@@ -35,6 +36,7 @@ export default function Unlock() {
       await store.saveAccess(a);
       setAccess(a);
       setNote(null);
+      if (r.token && (await account.current())) account.sync(PACK_ID);
     } else if (r.status === "error") setNote(r.message);
     else if (r.status === "cancelled") setNote("Purchase cancelled. You haven't been charged.");
   }

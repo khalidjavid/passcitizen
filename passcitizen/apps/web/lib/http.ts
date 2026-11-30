@@ -12,7 +12,7 @@ export function isAllowedOrigin(origin: string | null): origin is string {
 export function corsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get("origin");
   if (!isAllowedOrigin(origin)) return {};
-  return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", Vary: "Origin" };
+  return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type, authorization", Vary: "Origin" };
 }
 
 export function json(request: Request, body: unknown, status = 200): Response {
