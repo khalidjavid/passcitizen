@@ -5,9 +5,6 @@ import { SITE } from "../lib/site.ts";
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 64px", lineHeight: 1.6, fontSize: "1.02rem" }}>
-      <p style={{ margin: 0 }}>
-        <a href="/" style={{ color: "#17407a", fontWeight: 700, textDecoration: "none" }}>PassCitizen</a>
-      </p>
       <h1 style={{ fontSize: "2rem", lineHeight: 1.2, marginBottom: 4 }}>{title}</h1>
       <p style={{ color: "#566074", marginTop: 0 }}>Last updated {SITE.updated}</p>
       {children}

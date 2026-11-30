@@ -7,7 +7,7 @@ import { SITE } from "../../lib/site.ts";
 import { h2, LegalPage } from "../legal.tsx";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = { title: "Privacy policy · PassCitizen" };
+export const metadata: Metadata = { title: "Privacy policy", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (

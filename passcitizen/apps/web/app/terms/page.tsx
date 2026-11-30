@@ -4,7 +4,7 @@ import { SITE } from "../../lib/site.ts";
 import { h2, LegalPage } from "../legal.tsx";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = { title: "Terms of use · PassCitizen" };
+export const metadata: Metadata = { title: "Terms of use", alternates: { canonical: "/terms" } };
 
 export default function Terms() {
   return (
